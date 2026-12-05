@@ -13,6 +13,7 @@
             --primary-light: #ccfbf1;
             --secondary: #1e293b;
             --accent: #f59e0b;
+            --whatsapp: #25D366;
             --bg: #f8fafc;
             --card: #ffffff;
             --text: #0f172a;
@@ -27,26 +28,52 @@
             margin: 0;
             padding: 0;
             font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
         }
 
         body {
             background-color: var(--bg);
             color: var(--text);
             line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
         }
 
-        /* Navbar */
+        /* Keyframes & Animations */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.35); }
+            50% { box-shadow: 0 0 0 10px rgba(15, 118, 110, 0); }
+        }
+
+        .animate-fade {
+            animation: fadeUp 0.55s ease-out forwards;
+        }
+
+        /* Enhanced Navbar */
         .navbar {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border);
             position: sticky;
             top: 0;
             z-index: 1000;
-            padding: 0.8rem 5%;
+            padding: 0.7rem 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+            transition: all 0.3s ease;
         }
 
         .brand {
@@ -54,69 +81,118 @@
             align-items: center;
             gap: 12px;
             font-weight: 900;
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             color: var(--primary);
             cursor: pointer;
+            transition: transform 0.25s ease;
+        }
+
+        .brand:hover {
+            transform: scale(1.02);
         }
 
         .brand-icon {
-            width: 42px;
-            height: 42px;
+            width: 44px;
+            height: 44px;
             background: linear-gradient(135deg, var(--primary), #14b8a6);
             color: white;
-            border-radius: 12px;
+            border-radius: 13px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.3rem;
-            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+            font-size: 1.35rem;
+            animation: pulseGlow 2.8s infinite;
         }
 
-        .nav-links {
+        .nav-menu {
             display: flex;
-            gap: 1.5rem;
+            gap: 0.6rem;
             align-items: center;
+            background: #f1f5f9;
+            padding: 5px;
+            border-radius: 14px;
         }
 
         .nav-link {
             text-decoration: none;
             color: var(--secondary);
             font-weight: 700;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             cursor: pointer;
-            transition: color 0.2s;
-            padding: 6px 10px;
-            border-radius: 8px;
-        }
-
-        .nav-link:hover, .nav-link.active {
-            color: var(--primary);
-            background: var(--primary-light);
-        }
-
-        .btn {
-            padding: 0.6rem 1.3rem;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 7px 14px;
             border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+            background: rgba(255, 255, 255, 0.7);
+            transform: translateY(-1px);
+        }
+
+        .nav-link.active {
+            color: white;
+            background: var(--primary);
+            box-shadow: 0 4px 10px rgba(15, 118, 110, 0.25);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: #f1f5f9;
+            border: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 11px;
+            font-size: 1.2rem;
+            color: var(--secondary);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .mobile-toggle:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        /* Buttons with tactile gestures */
+        .btn {
+            padding: 0.65rem 1.35rem;
+            border-radius: 12px;
             border: none;
             font-weight: 700;
             font-size: 0.95rem;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
             display: inline-flex;
             align-items: center;
             gap: 8px;
             justify-content: center;
+            text-decoration: none;
+        }
+
+        .btn:active {
+            transform: scale(0.96);
         }
 
         .btn-primary {
             background: var(--primary);
             color: white;
-            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.2);
+            box-shadow: 0 4px 14px rgba(15, 118, 110, 0.25);
         }
 
         .btn-primary:hover {
             background: var(--primary-dark);
-            transform: translateY(-1px);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(15, 118, 110, 0.35);
         }
 
         .btn-outline {
@@ -128,11 +204,29 @@
         .btn-outline:hover {
             background: var(--primary);
             color: white;
+            transform: translateY(-2px);
         }
 
         .btn-accent {
             background: var(--accent);
             color: #1e293b;
+        }
+
+        .btn-accent:hover {
+            filter: brightness(1.05);
+            transform: translateY(-2px);
+        }
+
+        .btn-whatsapp {
+            background: var(--whatsapp);
+            color: white;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.28);
+        }
+
+        .btn-whatsapp:hover {
+            background: #20bd5a;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(37, 211, 102, 0.38);
         }
 
         .btn-danger {
@@ -199,6 +293,11 @@
             display: inline-flex;
             align-items: center;
             gap: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .price-tag:hover {
+            transform: translateY(-3px);
         }
 
         .price-num {
@@ -216,6 +315,12 @@
             position: relative;
             max-width: 380px;
             margin: 0 auto;
+            animation: floatSlow 5s ease-in-out infinite;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .teacher-card:hover {
+            box-shadow: 0 25px 50px rgba(15, 118, 110, 0.16);
         }
 
         .teacher-img {
@@ -245,8 +350,10 @@
         /* Container & Sections */
         .container {
             max-width: 1200px;
+            width: 100%;
             margin: 0 auto;
             padding: 2.5rem 5%;
+            flex: 1;
         }
 
         .section-header {
@@ -276,12 +383,17 @@
             padding: 3.5rem 1.5rem;
             text-align: center;
             color: var(--muted);
+            transition: border-color 0.3s ease;
+        }
+
+        .empty-state:hover {
+            border-color: var(--primary);
         }
 
         .empty-state i {
             font-size: 3rem;
             color: var(--primary);
-            opacity: 0.7;
+            opacity: 0.75;
             margin-bottom: 1rem;
         }
 
@@ -303,14 +415,15 @@
             border-radius: 18px;
             border: 1px solid var(--border);
             overflow: hidden;
-            transition: transform 0.2s, box-shadow 0.2s;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             display: flex;
             flex-direction: column;
         }
 
         .card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 24px rgba(0,0,0,0.06);
+            transform: translateY(-6px);
+            box-shadow: 0 16px 32px rgba(15, 23, 42, 0.08);
+            border-color: var(--primary-light);
         }
 
         .card-thumb {
@@ -329,18 +442,24 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover .card-thumb img {
+            transform: scale(1.06);
         }
 
         .chapter-badge {
             position: absolute;
             top: 12px;
             right: 12px;
-            background: rgba(15, 23, 42, 0.8);
+            background: rgba(15, 23, 42, 0.85);
             color: white;
             padding: 4px 12px;
             border-radius: 50px;
             font-size: 0.8rem;
             font-weight: 700;
+            z-index: 2;
         }
 
         .lock-overlay {
@@ -394,6 +513,12 @@
             font-weight: 700;
             cursor: pointer;
             color: var(--secondary);
+            transition: all 0.25s ease;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
         }
 
         .tab-btn.active {
@@ -407,7 +532,7 @@
             position: fixed;
             inset: 0;
             background: rgba(15, 23, 42, 0.65);
-            backdrop-filter: blur(4px);
+            backdrop-filter: blur(5px);
             display: none;
             align-items: center;
             justify-content: center;
@@ -421,14 +546,15 @@
 
         .modal {
             background: white;
-            border-radius: 20px;
+            border-radius: 22px;
             width: 100%;
             max-width: 480px;
             padding: 2rem;
             position: relative;
             max-height: 90vh;
             overflow-y: auto;
-            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+            animation: fadeUp 0.3s ease-out;
         }
 
         .modal-lg {
@@ -441,11 +567,17 @@
             left: 15px;
             background: #f1f5f9;
             border: none;
-            width: 35px;
-            height: 35px;
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
             cursor: pointer;
             font-size: 1.1rem;
+            transition: 0.2s;
+        }
+
+        .close-modal:hover {
+            background: var(--danger);
+            color: white;
         }
 
         /* Forms */
@@ -467,10 +599,12 @@
             border-radius: 10px;
             font-size: 0.95rem;
             outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
 
         .form-control:focus {
             border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
         }
 
         /* Admin Panel */
@@ -494,6 +628,11 @@
             padding: 1.2rem;
             border-radius: 14px;
             border: 1px solid var(--border);
+            transition: transform 0.2s ease;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-3px);
         }
 
         .stat-box h4 {
@@ -573,7 +712,118 @@
             height: 100%;
         }
 
-        @media (max-width: 768px) {
+        /* Footer */
+        .footer {
+            background: var(--secondary);
+            color: #e2e8f0;
+            padding: 2.5rem 5% 1.8rem;
+            margin-top: 3rem;
+            border-top: 4px solid var(--primary);
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            padding-bottom: 1.8rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-box h4 {
+            color: white;
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-box p {
+            color: #94a3b8;
+            font-size: 0.92rem;
+            margin-bottom: 1rem;
+        }
+
+        .dev-credit {
+            max-width: 1200px;
+            margin: 1.5rem auto 0;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dev-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .dev-phone-row {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 6px 16px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            font-weight: 700;
+            color: #f8fafc;
+            direction: ltr;
+        }
+
+        .wa-mini-btn {
+            background: var(--whatsapp);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s;
+            direction: rtl;
+        }
+
+        .wa-mini-btn:hover {
+            background: #20bd5a;
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 860px) {
+            .mobile-toggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .nav-menu {
+                position: absolute;
+                top: 100%;
+                right: 0;
+                left: 0;
+                background: white;
+                flex-direction: column;
+                padding: 1rem 5%;
+                border-radius: 0 0 18px 18px;
+                border-bottom: 1px solid var(--border);
+                box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+                display: none;
+            }
+            .nav-menu.open {
+                display: flex;
+                animation: fadeUp 0.25s ease-out;
+            }
+            .nav-link {
+                width: 100%;
+                justify-content: flex-start;
+                padding: 10px 14px;
+            }
             .hero {
                 grid-template-columns: 1fr;
                 text-align: center;
@@ -583,9 +833,6 @@
             }
             .hero h1 {
                 font-size: 2rem;
-            }
-            .nav-links {
-                gap: 0.5rem;
             }
         }
     </style>
@@ -597,27 +844,33 @@
         <div class="brand" onclick="showSection('home')">
             <div class="brand-icon"><i class="fa-solid fa-dna"></i></div>
             <div>
-                <div>مستر ماجد علي</div>
-                <div style="font-size: 0.75rem; color: var(--muted); font-weight: 600;">أحياء الثانوية العامة</div>
+                <div style="line-height: 1.2;">مستر ماجد علي</div>
+                <div style="font-size: 0.75rem; color: var(--muted); font-weight: 700;">أحياء الثانوية العامة</div>
             </div>
         </div>
 
-        <div class="nav-links">
-            <a class="nav-link active" id="nav-home" onclick="showSection('home')">الرئيسية</a>
-            <a class="nav-link" id="nav-courses" onclick="showSection('courses')">الكورسات والحصص</a>
-            <a class="nav-link" id="nav-boards" onclick="showSection('boards')">صور السبورة</a>
-            <a class="nav-link hidden" id="nav-admin" onclick="showSection('admin')"><i class="fa-solid fa-gauge"></i> لوحة المستر</a>
+        <div class="nav-menu" id="nav-menu">
+            <a class="nav-link active" id="nav-home" onclick="showSection('home')"><i class="fa-solid fa-house"></i> الرئيسية</a>
+            <a class="nav-link" id="nav-courses" onclick="showSection('courses')"><i class="fa-solid fa-circle-play"></i> الكورسات والحصص</a>
+            <a class="nav-link" id="nav-boards" onclick="showSection('boards')"><i class="fa-solid fa-chalkboard-user"></i> صور السبورة</a>
+            <a class="nav-link" onclick="openModal('subscribeModal')"><i class="fa-solid fa-crown" style="color: var(--accent);"></i> الاشتراك (50 ج)</a>
+            <a class="nav-link hidden" id="nav-admin" onclick="showSection('admin')"><i class="fa-solid fa-gauge-high"></i> لوحة المستر</a>
         </div>
 
-        <div id="auth-area">
-            <button class="btn btn-primary" onclick="openModal('loginModal')">
-                <i class="fa-solid fa-right-to-bracket"></i> تسجيل الدخول
+        <div class="nav-actions">
+            <div id="auth-area">
+                <button class="btn btn-primary" onclick="openModal('loginModal')">
+                    <i class="fa-solid fa-right-to-bracket"></i> دخول
+                </button>
+            </div>
+            <button class="mobile-toggle" onclick="toggleMobileMenu()" aria-label="القائمة">
+                <i class="fa-solid fa-bars"></i>
             </button>
         </div>
     </nav>
 
     <!-- HOME SECTION -->
-    <div id="section-home">
+    <div id="section-home" class="animate-fade">
         <section class="hero">
             <div>
                 <div class="badge"><i class="fa-solid fa-microscope"></i> الصف الثالث الثانوي 2026 - 2027</div>
@@ -631,6 +884,9 @@
                     <button class="btn btn-outline" onclick="openModal('subscribeModal')">
                         <i class="fa-solid fa-crown"></i> اشترك بـ 50 ج.م شهرياً
                     </button>
+                    <a href="https://wa.me/201127962652" target="_blank" class="btn btn-whatsapp">
+                        <i class="fa-brands fa-whatsapp"></i> تواصل مع المستر
+                    </a>
                 </div>
 
                 <div class="price-tag">
@@ -648,6 +904,11 @@
                     <div class="teacher-info">
                         <h3>مستر ماجد علي</h3>
                         <span>خبير تدريس مادة الأحياء - ثانوي عام</span>
+                        <div style="margin-top: 8px;">
+                            <a href="https://wa.me/201127962652" target="_blank" class="wa-mini-btn">
+                                <i class="fa-brands fa-whatsapp"></i> <span dir="ltr">+20 112 796 2652</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -664,7 +925,7 @@
     </div>
 
     <!-- COURSES SECTION -->
-    <div id="section-courses" class="container hidden">
+    <div id="section-courses" class="container hidden animate-fade">
         <div class="section-header">
             <h2 class="section-title"><i class="fa-solid fa-video" style="color: var(--primary);"></i> كورسات وحصص الصف الثالث الثانوي</h2>
             <button class="btn btn-accent" onclick="openModal('subscribeModal')"><i class="fa-solid fa-key"></i> تفعيل اشتراك الشهر (50 ج)</button>
@@ -683,7 +944,7 @@
     </div>
 
     <!-- BOARDS (IMAGES) SECTION -->
-    <div id="section-boards" class="container hidden">
+    <div id="section-boards" class="container hidden animate-fade">
         <div class="section-header">
             <h2 class="section-title"><i class="fa-solid fa-chalkboard-user" style="color: var(--primary);"></i> صور السبورة وشرح الحصص</h2>
             <button class="btn btn-accent" onclick="openModal('subscribeModal')"><i class="fa-solid fa-key"></i> تفعيل الاشتراك</button>
@@ -693,7 +954,7 @@
     </div>
 
     <!-- ADMIN DASHBOARD SECTION -->
-    <div id="section-admin" class="container hidden">
+    <div id="section-admin" class="container hidden animate-fade">
         <div class="section-header">
             <h2 class="section-title"><i class="fa-solid fa-screwdriver-wrench" style="color: var(--primary);"></i> لوحة تحكم مستر ماجد علي</h2>
         </div>
@@ -854,6 +1115,33 @@
         </div>
     </div>
 
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-box">
+                <h4><i class="fa-solid fa-dna" style="color: #14b8a6;"></i> منصة مستر ماجد علي</h4>
+                <p>منصة متخصصة في تدريس مادة الأحياء للصف الثالث الثانوي بأحدث أساليب الشرح والتطبيق.</p>
+            </div>
+            <div class="footer-box">
+                <h4><i class="fa-solid fa-headset" style="color: #14b8a6;"></i> تواصل مع مستر ماجد علي</h4>
+                <p>للاستفسار عن الحصص أو تأكيد الاشتراك الشهري (50 ج.م):</p>
+                <a href="https://wa.me/201127962652" target="_blank" class="btn btn-whatsapp" style="padding: 0.5rem 1.1rem;">
+                    <i class="fa-brands fa-whatsapp"></i> <span dir="ltr">+20 112 796 2652</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="dev-credit">
+            <div class="dev-title">هذا الموقع من انشاء إياد كمال 🧑🏻‍💻</div>
+            <div class="dev-phone-row">
+                <span>01032859081</span>
+                <a href="https://wa.me/201032859081" target="_blank" class="wa-mini-btn">
+                    <i class="fa-brands fa-whatsapp"></i> واتساب
+                </a>
+            </div>
+        </div>
+    </footer>
+
     <!-- LOGIN / REGISTER MODAL -->
     <div id="loginModal" class="modal-backdrop">
         <div class="modal">
@@ -909,10 +1197,13 @@
 
             <div style="background: #f0fdfa; border: 1px solid var(--primary); padding: 1rem; border-radius: 12px; margin-bottom: 1.2rem;">
                 <div style="font-weight: 800; color: var(--secondary); margin-bottom: 5px;">خطوات الاشتراك:</div>
-                <ol style="padding-right: 1.2rem; font-size: 0.9rem; color: var(--secondary);">
-                    <li>حول مبلغ <b>50 جنيه</b> فودافون كاش أو إنستا باي على رقم المستر: <b>01000000000</b></li>
-                    <li>استلم <b>كود التفعيل</b> على واتساب وأدخله بالأسفل للتفعيل الفوري.</li>
+                <ol style="padding-right: 1.2rem; font-size: 0.9rem; color: var(--secondary); margin-bottom: 10px;">
+                    <li>حول مبلغ <b>50 جنيه</b> فودافون كاش أو إنستا باي على رقم المستر: <b dir="ltr">+20 112 796 2652</b></li>
+                    <li>ابعت صورة التحويل للمستر على واتساب واستلم <b>كود التفعيل</b> فوراً.</li>
                 </ol>
+                <a href="https://wa.me/201127962652?text=السلام%20عليكم%20يا%20مستر%20ماجد،%20عايز%20اشترك%20في%20المنصة%20(50%20جنيه)" target="_blank" class="btn btn-whatsapp" style="width: 100%; padding: 0.5rem;">
+                    <i class="fa-brands fa-whatsapp"></i> ابعت التحويل لمستر ماجد واتساب
+                </a>
             </div>
 
             <div class="form-group">
@@ -938,7 +1229,7 @@
     </div>
 
     <script>
-        // Clean Initial Data (No sample videos or boards)
+        // Clean Initial Data
         const defaultData = {
             users: [
                 { username: 'admin', password: '1234', name: 'مستر ماجد علي', role: 'admin', subscribed: true },
@@ -949,7 +1240,6 @@
             boards: []
         };
 
-        // Load from LocalStorage (using v2 key so old sample items don't persist)
         let db = JSON.parse(localStorage.getItem('maged_bio_db_v2')) || defaultData;
         let currentUser = JSON.parse(localStorage.getItem('maged_bio_user')) || null;
 
@@ -958,7 +1248,6 @@
             renderAll();
         }
 
-        // Convert YouTube URL to Embed
         function getEmbedUrl(url) {
             if (url.includes('youtube.com/watch?v=')) {
                 const id = url.split('v=')[1].split('&')[0];
@@ -968,6 +1257,10 @@
                 return `https://www.youtube.com/embed/${id}`;
             }
             return url;
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('nav-menu').classList.toggle('open');
         }
 
         // Navigation
@@ -980,11 +1273,13 @@
             document.getElementById('section-' + sec).classList.remove('hidden');
             const activeNav = document.getElementById('nav-' + sec);
             if (activeNav) activeNav.classList.add('active');
+            document.getElementById('nav-menu').classList.remove('open');
             window.scrollTo(0, 0);
         }
 
         // Modals
         function openModal(id) {
+            document.getElementById('nav-menu').classList.remove('open');
             document.getElementById(id).classList.add('show');
         }
         function closeModal(id) {
@@ -1053,7 +1348,7 @@
 
             if (!currentUser) {
                 adminNav.classList.add('hidden');
-                area.innerHTML = `<button class="btn btn-primary" onclick="openModal('loginModal')"><i class="fa-solid fa-right-to-bracket"></i> تسجيل الدخول</button>`;
+                area.innerHTML = `<button class="btn btn-primary" onclick="openModal('loginModal')"><i class="fa-solid fa-right-to-bracket"></i> دخول</button>`;
             } else {
                 if (currentUser.role === 'admin') {
                     adminNav.classList.remove('hidden');
@@ -1065,12 +1360,12 @@
                     : `<span class="status-pill status-pending" style="cursor:pointer" onclick="openModal('subscribeModal')">غير مشترك</span>`;
 
                 area.innerHTML = `
-                    <div style="display:flex; align-items:center; gap:10px;">
+                    <div style="display:flex; align-items:center; gap:8px;">
                         <div style="text-align:left;">
-                            <div style="font-weight:800; font-size:0.9rem;">${currentUser.name}</div>
+                            <div style="font-weight:800; font-size:0.85rem; line-height:1.2;">${currentUser.name}</div>
                             ${subBadge}
                         </div>
-                        <button class="btn btn-outline" style="padding:0.4rem 0.8rem;" onclick="logout()" title="تسجيل الخروج">
+                        <button class="btn btn-outline" style="padding:0.4rem 0.7rem;" onclick="logout()" title="تسجيل الخروج">
                             <i class="fa-solid fa-right-from-bracket"></i>
                         </button>
                     </div>
