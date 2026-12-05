@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة الأحياء | الفيديوهات والشرح للطلاب</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #13081c;
+      --surface: #1f0e2e;
+      --surface-2: #2b1440;
+      --purple: #9333ea;
+      --purple-light: #c084fc;
+      --red: #e11d48;
+      --red-soft: rgba(225, 29, 72, 0.16);
+      --text: #fdf4ff;
+      --muted: #d8b4fe;
+      --border: rgba(192, 132, 252, 0.25);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      direction: rtl;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      direction: rtl;
+      font-family: 'Cairo', sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(147, 51, 234, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at bottom left, rgba(225, 29, 72, 0.22) 0%, transparent 45%),
+        linear-gradient(180deg, #160921 0%, #110719 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 88px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* أشكال أحياء خفيفة في الخلفية */
+    .bio-bg-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      opacity: 0.08;
+      user-select: none;
+    }
+
+    .bio-glyph {
+      position: absolute;
+      font-size: 3.2rem;
+      filter: grayscale(15%);
+    }
+
+    .g1 { top: 8%; right: 6%; transform: rotate(-12deg); }
+    .g2 { top: 22%; left: 8%; font-size: 3.8rem; transform: rotate(15deg); }
+    .g3 { top: 48%; right: 4%; font-size: 3.5rem; transform: rotate(8deg); }
+    .g4 { top: 66%; left: 7%; font-size: 3.4rem; transform: rotate(-18deg); }
+    .g5 { bottom: 16%; right: 12%; font-size: 3rem; }
+
+    .wrap {
+      width: min(760px, 94%);
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Avatar helpers */
+    .avatar-ring {
+      position: relative;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--purple), var(--red));
+      padding: 3px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .avatar-fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--purple), var(--red));
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+    }
+
+    /* Login Screen */
+    .login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .login-card {
+      width: min(430px, 100%);
+      background: linear-gradient(180deg, #251038 0%, #180a24 100%);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5);
+      text-align: center;
+    }
+
+    .login-photo {
+      width: 86px;
+      height: 86px;
+      margin: 0 auto 10px;
+      font-size: 2rem;
+    }
+
+    .bio-mini-strip {
+      display: inline-flex;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
+    .login-card h1 {
+      font-size: 1.32rem;
+      font-weight: 900;
+      margin-bottom: 4px;
+      color: #ffffff;
+    }
+
+    .login-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .field-box {
+      text-align: right;
+      margin-bottom: 12px;
+    }
+
+    .field-box label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    .field-box input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .field-box input:focus {
+      outline: none;
+      border-color: var(--red);
+    }
+
+    .login-err {
+      display: none;
+      background: rgba(225, 29, 72, 0.2);
+      border: 1px solid rgba(225, 29, 72, 0.55);
+      color: #fecdd3;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .primary-grad-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--purple), var(--red));
+      color: #ffffff;
+      border: none;
+      border-radius: 13px;
+      padding: 12px;
+      font-family: inherit;
+      font-weight: 900;
+      font-size: 0.96rem;
+      cursor: pointer;
+    }
+
+    .login-note {
+      margin-top: 14px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.55;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 9px 11px;
+      border-radius: 10px;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(19, 8, 28, 0.93);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mini-avatar {
+      width: 48px;
+      height: 48px;
+      font-size: 1.2rem;
+    }
+
+    .brand-mini h2 {
+      font-size: 1rem;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .brand-mini p {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .logout-btn {
+      background: var(--red-soft);
+      border: 1px solid rgba(225, 29, 72, 0.45);
+      color: #fecdd3;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    /* Hero Card */
+    .hero-card {
+      margin-top: 14px;
+      background: linear-gradient(180deg, #28113d 0%, #190a27 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 16px;
+      text-align: center;
+    }
+
+    .hero-teacher-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .hero-avatar {
+      width: 96px;
+      height: 96px;
+      font-size: 2.2rem;
+      box-shadow: 0 10px 24px rgba(225, 29, 72, 0.25);
+    }
+
+    .pill-line {
+      display: inline-block;
+      background: linear-gradient(135deg, rgba(147, 51, 234, 0.3), rgba(225, 29, 72, 0.3));
+      border: 1px solid var(--border);
+      color: #f5d0fe;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-size: 1.42rem;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero-tags {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hero-tag {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #ffffff;
+      padding: 5px 11px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    /* Search & Category Pills */
+    .search-box {
+      margin-top: 14px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 14px;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--red);
+    }
+
+    .cat-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .cat-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 6px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .cat-pill.active {
+      background: linear-gradient(135deg, var(--purple), var(--red));
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    /* Lessons List */
+    .lessons-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 18px 0 10px;
+    }
+
+    .lessons-head h3 {
+      font-size: 1.12rem;
+      font-weight: 900;
+    }
+
+    .lessons-head span {
+      background: var(--red-soft);
+      border: 1px solid rgba(225, 29, 72, 0.4);
+      color: #fecdd3;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .lesson-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      transition: background 0.18s ease;
+    }
+
+    .lesson-card:hover {
+      background: var(--surface-2);
+    }
+
+    .lesson-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .unit-chip {
+      background: linear-gradient(135deg, var(--purple), var(--red));
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 8px;
+    }
+
+    .bio-badge {
+      font-size: 1.05rem;
+      opacity: 0.9;
+    }
+
+    .lesson-title {
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .lesson-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      line-height: 1.55;
+    }
+
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0b0410;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .video-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .lesson-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .watch-ext-btn {
+      display: inline-block;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #f5d0fe;
+      text-decoration: none;
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .wa-lesson-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--purple), var(--red));
+      color: #ffffff;
+      text-decoration: none;
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(19, 8, 28, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 8px 0;
+    }
+
+    .bottom-nav-inner {
+      width: min(760px, 96%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .nav-tab {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      text-decoration: none;
+    }
+
+    .nav-tab.active {
+      color: #ffffff;
+      background: linear-gradient(135deg, rgba(147, 51, 234, 0.35), rgba(225, 29, 72, 0.35));
+    }
+  </style>
+</head>
+<body>
+
+  <!-- أشكال أحياء في الخلفية -->
+  <div class="bio-bg-layer" aria-hidden="true">
+    <span class="bio-glyph g1">🧬</span>
+    <span class="bio-glyph g2">🔬</span>
+    <span class="bio-glyph g3">🧪</span>
+    <span class="bio-glyph g4">🦠</span>
+    <span class="bio-glyph g5">🌿</span>
+  </div>
+
+  <!-- شاشة تسجيل الدخول -->
+  <section class="login-screen" id="loginScreen">
+    <div class="login-card">
+      <div class="avatar-ring login-photo">
+        <img src="teacher.jpg" alt="صورة المستر" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+        <div class="avatar-fallback" style="display:none;">🧬</div>
+      </div>
+
+      <div class="bio-mini-strip" aria-hidden="true">
+        <span>🧬</span>
+        <span>🔬</span>
+        <span>🧪</span>
+        <span>🦠</span>
+      </div>
+
+      <h1>منصة الأحياء التعليمية</h1>
+      <p>أدخل اسم المستخدم وكلمة المرور لمشاهدة حصص وشرح الأحياء</p>
+
+      <div class="login-err" id="loginErr">اسم المستخدم أو كلمة المرور غير صحيحة</div>
+
+      <div class="field-box">
+        <label for="userInput">اسم المستخدم (Username)</label>
+        <input type="text" id="userInput" placeholder="اكتب اليوزر الخاص بك" autocomplete="username" />
+      </div>
+
+      <div class="field-box">
+        <label for="passInput">كلمة المرور (Password)</label>
+        <input type="password" id="passInput" placeholder="••••••••" autocomplete="current-password" />
+      </div>
+
+      <button type="button" class="primary-grad-btn" onclick="handleLogin()">دخول إلى المنصة</button>
+
+      <div class="login-note">
+        للتواصل أو الاستفسار مع المستر على واتساب: <strong>+20 112 796 2652</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- واجهة المنصة بعد الدخول -->
+  <div id="portalApp" style="display:none;">
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <div class="brand-mini">
+          <div class="avatar-ring mini-avatar">
+            <img src="teacher.jpg" alt="صورة المستر" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+            <div class="avatar-fallback" style="display:none;">🧬</div>
+          </div>
+          <div>
+            <h2>منصة الأحياء 🧬</h2>
+            <p id="welcomeStudent">أهلاً بك يا بطل</p>
+          </div>
+        </div>
+        <button class="logout-btn" onclick="handleLogout()">خروج</button>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero-card">
+        <div class="hero-teacher-box">
+          <div class="avatar-ring hero-avatar">
+            <img src="teacher.jpg" alt="صورة المستر" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+            <div class="avatar-fallback" style="display:none;">🧬</div>
+          </div>
+        </div>
+        <span class="pill-line">🧬 أحياء • 🔬 شرح عملي • 🧪 مراجعات وحل</span>
+        <h1 class="hero-title">منصة فيديوهات الأحياء للطلاب</h1>
+        <p class="hero-sub">افهم المنهج من الجذور، وتابع كل درس وفيديو بسهولة من موبايلك</p>
+        <div class="hero-tags">
+          <span class="hero-tag">🧬 DNA ووراثة</span>
+          <span class="hero-tag">🔬 خلايا وأنسجة</span>
+          <span class="hero-tag">🧪 تدريبات ومراجعات</span>
+        </div>
+      </section>
+
+      <div class="search-box">
+        <input type="search" id="searchLesson" placeholder="ابحث باسم الدرس أو الفصل في الأحياء..." oninput="renderLessons()" />
+      </div>
+
+      <div class="cat-pills">
+        <button class="cat-pill active" data-unit="all" onclick="setUnit('all')">الكل</button>
+        <button class="cat-pill" data-unit="unit1" onclick="setUnit('unit1')">🧬 الفصل الأول</button>
+        <button class="cat-pill" data-unit="unit2" onclick="setUnit('unit2')">🔬 الفصل الثاني</button>
+        <button class="cat-pill" data-unit="rev" onclick="setUnit('rev')">🧪 مراجعات</button>
+      </div>
+
+      <div class="lessons-head">
+        <h3>الحصص والفيديوهات</h3>
+        <span id="lessonsCount">0 حصة</span>
+      </div>
+
+      <div id="lessonsList"></div>
+    </main>
+
+    <nav class="bottom-nav">
+      <div class="bottom-nav-inner">
+        <button class="nav-tab active" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+          <span>🧬</span>
+          <span>الحصص</span>
+        </button>
+        <a class="nav-tab" href="https://wa.me/201127962652" target="_blank" rel="noopener">
+          <span>💬</span>
+          <span>واتساب المستر</span>
+        </a>
+        <button class="nav-tab" onclick="handleLogout()">
+          <span>🚪</span>
+          <span>خروج</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    const TEACHER_WHATSAPP = '201127962652';
+
+    // قائمة الطلاب المسموح لهم بالدخول
+    const STUDENTS_USERS = [
+      { username: 'student1', password: '111', fullName: 'أحمد محمد' },
+      { username: 'student2', password: '222', fullName: 'محمود علي' },
+      { username: 'eiad', password: '123', fullName: 'إياد كمال' }
+    ];
+
+    // قائمة الفيديوهات والدروس (غيّر youtubeId لكل درس)
+    const LESSONS = [
+      {
+        unit: 'unit1',
+        unitLabel: 'الفصل الأول',
+        icon: '🧬',
+        title: 'الدرس الأول: تركيب الخلية والعضيات الحيوية',
+        desc: 'شرح تفصيلي لتركيب الخلية ووظائف العضيات مع رسومات توضيحية وأفكار أسئلة.',
+        youtubeId: 'dQw4w9WgXcQ'
+      },
+      {
+        unit: 'unit2',
+        unitLabel: 'الفصل الثاني',
+        icon: '🔬',
+        title: 'الدرس الثاني: التمثيل الغذائي والإنزيمات',
+        desc: 'فهم آلية عمل الإنزيمات والعوامل المؤثرة عليها وحل المسائل والأسئلة.',
+        youtubeId: 'dQw4w9WgXcQ'
+      },
+      {
+        unit: 'rev',
+        unitLabel: 'مراجعات',
+        icon: '🧪',
+        title: 'مراجعة شاملة وحل أسئلة النظام الحديث',
+        desc: 'تجميع لأهم النقاط والمقارنات والأسئلة المتوقعة في الأحياء.',
+        youtubeId: 'dQw4w9WgXcQ'
+      }
+    ];
+
+    let activeUnit = 'all';
+
+    function handleLogin() {
+      const u = document.getElementById('userInput').value.trim();
+      const p = document.getElementById('passInput').value.trim();
+      const errBox = document.getElementById('loginErr');
+
+      const matched = STUDENTS_USERS.find((s) => s.username === u && s.password === p);
+      if (!matched) {
+        errBox.style.display = 'block';
+        return;
+      }
+
+      errBox.style.display = 'none';
+      sessionStorage.setItem('loggedStudent', JSON.stringify(matched));
+      openPortal(matched);
+    }
+
+    function openPortal(student) {
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('portalApp').style.display = 'block';
+      document.getElementById('welcomeStudent').textContent = `أهلاً بك: ${student.fullName}`;
+      renderLessons();
+    }
+
+    function handleLogout() {
+      sessionStorage.removeItem('loggedStudent');
+      document.getElementById('portalApp').style.display = 'none';
+      document.getElementById('loginScreen').style.display = 'flex';
+      document.getElementById('passInput').value = '';
+    }
+
+    function setUnit(unit) {
+      activeUnit = unit;
+      document.querySelectorAll('.cat-pill').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.unit === unit);
+      });
+      renderLessons();
+    }
+
+    function renderLessons() {
+      const q = document.getElementById('searchLesson').value.trim();
+      const filtered = LESSONS.filter((l) => {
+        const matchUnit = activeUnit === 'all' || l.unit === activeUnit;
+        const matchText = !q || l.title.includes(q) || l.desc.includes(q) || l.unitLabel.includes(q);
+        return matchUnit && matchText;
+      });
+
+      document.getElementById('lessonsCount').textContent = `${filtered.length} حصة`;
+      const container = document.getElementById('lessonsList');
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="lesson-card" style="text-align:center; color:var(--muted);">لا توجد حصص مطابقة للبحث الحالي</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map((l) => {
+          const waMsg = encodeURIComponent(`السلام عليكم يا مستر، عندي سؤال بخصوص: ${l.title}`);
+          return `
+            <article class="lesson-card">
+              <div class="lesson-top">
+                <span class="unit-chip">${l.unitLabel}</span>
+                <span class="bio-badge" aria-hidden="true">${l.icon || '🧬'}</span>
+              </div>
+              <h4 class="lesson-title">${l.title}</h4>
+              <p class="lesson-desc">${l.desc}</p>
+              <div class="video-wrap">
+                <iframe
+                  src="https://www.youtube.com/embed/${l.youtubeId}"
+                  title="${l.title}"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen>
+                </iframe>
+              </div>
+              <div class="lesson-actions">
+                <a class="watch-ext-btn" href="https://www.youtube.com/watch?v=${l.youtubeId}" target="_blank" rel="noopener">
+                  فتح على يوتيوب ↗
+                </a>
+                <a class="wa-lesson-btn" href="https://wa.me/${TEACHER_WHATSAPP}?text=${waMsg}" target="_blank" rel="noopener">
+                  اسأل المستر عن الحصة
+                </a>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    const saved = sessionStorage.getItem('loggedStudent');
+    if (saved) {
+      openPortal(JSON.parse(saved));
+    }
+  </script>
+</body>
+</html>
