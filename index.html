@@ -12,7 +12,9 @@
             --primary-dark: #0d5e58;
             --primary-light: #ccfbf1;
             --secondary: #1e293b;
-            --accent: #f59e0b;
+            --accent: #facc15;
+            --accent-dark: #eab308;
+            --accent-soft: #fef9c3;
             --whatsapp: #25D366;
             --bg: #f8fafc;
             --card: #ffffff;
@@ -52,19 +54,19 @@
         }
 
         @keyframes pulseGlow {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.35); }
-            50% { box-shadow: 0 0 0 10px rgba(15, 118, 110, 0); }
+            0%, 100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.45); }
+            50% { box-shadow: 0 0 0 10px rgba(250, 204, 21, 0); }
         }
 
         .animate-fade {
             animation: fadeUp 0.55s ease-out forwards;
         }
 
-        /* Enhanced Navbar */
+        /* Enhanced Navbar with Yellow Accent */
         .navbar {
-            background: rgba(255, 255, 255, 0.96);
+            background: rgba(255, 255, 255, 0.97);
             backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
+            border-bottom: 3px solid var(--accent);
             position: sticky;
             top: 0;
             z-index: 1000;
@@ -72,7 +74,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
             transition: all 0.3s ease;
         }
 
@@ -95,7 +97,8 @@
             width: 44px;
             height: 44px;
             background: linear-gradient(135deg, var(--primary), #14b8a6);
-            color: white;
+            color: var(--accent);
+            border: 2px solid var(--accent);
             border-radius: 13px;
             display: flex;
             align-items: center;
@@ -111,6 +114,7 @@
             background: #f1f5f9;
             padding: 5px;
             border-radius: 14px;
+            border: 1px solid #e2e8f0;
         }
 
         .nav-link {
@@ -129,7 +133,7 @@
 
         .nav-link:hover {
             color: var(--primary);
-            background: rgba(255, 255, 255, 0.7);
+            background: var(--accent-soft);
             transform: translateY(-1px);
         }
 
@@ -137,6 +141,17 @@
             color: white;
             background: var(--primary);
             box-shadow: 0 4px 10px rgba(15, 118, 110, 0.25);
+        }
+
+        .nav-link.sub-highlight {
+            background: var(--accent-soft);
+            color: #854d0e;
+            border: 1px solid var(--accent);
+        }
+
+        .nav-link.sub-highlight:hover {
+            background: var(--accent);
+            color: var(--secondary);
         }
 
         .nav-actions {
@@ -147,8 +162,8 @@
 
         .mobile-toggle {
             display: none;
-            background: #f1f5f9;
-            border: none;
+            background: var(--accent-soft);
+            border: 1px solid var(--accent);
             width: 42px;
             height: 42px;
             border-radius: 11px;
@@ -159,16 +174,15 @@
         }
 
         .mobile-toggle:hover {
-            background: var(--primary-light);
-            color: var(--primary);
+            background: var(--accent);
         }
 
-        /* Buttons with tactile gestures */
+        /* Buttons */
         .btn {
             padding: 0.65rem 1.35rem;
             border-radius: 12px;
             border: none;
-            font-weight: 700;
+            font-weight: 800;
             font-size: 0.95rem;
             cursor: pointer;
             transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
@@ -196,7 +210,7 @@
         }
 
         .btn-outline {
-            background: transparent;
+            background: white;
             border: 2px solid var(--primary);
             color: var(--primary);
         }
@@ -209,12 +223,14 @@
 
         .btn-accent {
             background: var(--accent);
-            color: #1e293b;
+            color: var(--secondary);
+            box-shadow: 0 4px 14px rgba(250, 204, 21, 0.35);
         }
 
         .btn-accent:hover {
-            filter: brightness(1.05);
+            background: var(--accent-dark);
             transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(250, 204, 21, 0.45);
         }
 
         .btn-whatsapp {
@@ -237,7 +253,7 @@
         /* Hero Section */
         .hero {
             padding: 3.5rem 5%;
-            background: linear-gradient(135deg, #f0fdfa 0%, #e0f2fe 100%);
+            background: linear-gradient(135deg, #f0fdfa 0%, #fefce8 55%, #e0f2fe 100%);
             display: grid;
             grid-template-columns: 1.2fr 0.8fr;
             gap: 2.5rem;
@@ -249,13 +265,14 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            background: white;
-            color: var(--primary);
-            padding: 6px 14px;
+            background: var(--accent-soft);
+            color: #854d0e;
+            border: 1px solid var(--accent);
+            padding: 6px 15px;
             border-radius: 50px;
             font-weight: 800;
             font-size: 0.85rem;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            box-shadow: 0 2px 10px rgba(250, 204, 21, 0.2);
             margin-bottom: 1rem;
         }
 
@@ -269,6 +286,21 @@
 
         .hero h1 span {
             color: var(--primary);
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero h1 span::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            right: 0;
+            width: 100%;
+            height: 8px;
+            background: var(--accent);
+            opacity: 0.55;
+            z-index: -1;
+            border-radius: 4px;
         }
 
         .hero p {
@@ -286,13 +318,14 @@
 
         .price-tag {
             background: white;
-            border: 2px dashed var(--primary);
+            border: 2px solid var(--accent);
             padding: 1rem 1.5rem;
             border-radius: 16px;
             margin-top: 1.8rem;
             display: inline-flex;
             align-items: center;
             gap: 15px;
+            box-shadow: 0 8px 20px rgba(250, 204, 21, 0.18);
             transition: transform 0.3s ease;
         }
 
@@ -301,15 +334,19 @@
         }
 
         .price-num {
-            font-size: 2rem;
+            font-size: 1.9rem;
             font-weight: 900;
-            color: var(--primary);
+            background: var(--accent);
+            color: var(--secondary);
+            padding: 2px 14px;
+            border-radius: 12px;
         }
 
         .teacher-card {
             background: white;
             padding: 1.2rem;
             border-radius: 24px;
+            border: 2px solid var(--accent);
             box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
             text-align: center;
             position: relative;
@@ -320,7 +357,7 @@
         }
 
         .teacher-card:hover {
-            box-shadow: 0 25px 50px rgba(15, 118, 110, 0.16);
+            box-shadow: 0 25px 50px rgba(250, 204, 21, 0.25);
         }
 
         .teacher-img {
@@ -372,13 +409,15 @@
             display: flex;
             align-items: center;
             gap: 10px;
+            border-right: 5px solid var(--accent);
+            padding-right: 12px;
         }
 
         /* Empty State */
         .empty-state {
             grid-column: 1 / -1;
             background: white;
-            border: 2px dashed var(--border);
+            border: 2px dashed var(--accent-dark);
             border-radius: 20px;
             padding: 3.5rem 1.5rem;
             text-align: center;
@@ -386,14 +425,9 @@
             transition: border-color 0.3s ease;
         }
 
-        .empty-state:hover {
-            border-color: var(--primary);
-        }
-
         .empty-state i {
             font-size: 3rem;
             color: var(--primary);
-            opacity: 0.75;
             margin-bottom: 1rem;
         }
 
@@ -423,11 +457,11 @@
         .card:hover {
             transform: translateY(-6px);
             box-shadow: 0 16px 32px rgba(15, 23, 42, 0.08);
-            border-color: var(--primary-light);
+            border-color: var(--accent);
         }
 
         .card-thumb {
-            height: 180px;
+            height: 190px;
             background: linear-gradient(135deg, #0f766e, #0284c7);
             position: relative;
             display: flex;
@@ -454,7 +488,8 @@
             top: 12px;
             right: 12px;
             background: rgba(15, 23, 42, 0.85);
-            color: white;
+            color: var(--accent);
+            border: 1px solid rgba(250, 204, 21, 0.4);
             padding: 4px 12px;
             border-radius: 50px;
             font-size: 0.8rem;
@@ -462,18 +497,33 @@
             z-index: 2;
         }
 
+        .count-badge {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            background: var(--accent);
+            color: var(--secondary);
+            padding: 3px 11px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            z-index: 2;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
         .lock-overlay {
             position: absolute;
             inset: 0;
-            background: rgba(15, 23, 42, 0.75);
+            background: rgba(15, 23, 42, 0.78);
             backdrop-filter: blur(4px);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            color: white;
+            color: var(--accent);
             gap: 8px;
-            font-weight: 700;
+            font-weight: 800;
+            z-index: 3;
         }
 
         .card-body {
@@ -517,14 +567,15 @@
         }
 
         .tab-btn:hover {
-            border-color: var(--primary);
-            color: var(--primary);
+            border-color: var(--accent-dark);
+            background: var(--accent-soft);
         }
 
         .tab-btn.active {
             background: var(--primary);
             color: white;
             border-color: var(--primary);
+            box-shadow: 0 4px 10px rgba(15, 118, 110, 0.25);
         }
 
         /* Modals */
@@ -547,6 +598,7 @@
         .modal {
             background: white;
             border-radius: 22px;
+            border-top: 5px solid var(--accent);
             width: 100%;
             max-width: 480px;
             padding: 2rem;
@@ -558,7 +610,7 @@
         }
 
         .modal-lg {
-            max-width: 850px;
+            max-width: 900px;
         }
 
         .close-modal {
@@ -612,6 +664,7 @@
             background: white;
             border-radius: 20px;
             border: 1px solid var(--border);
+            border-top: 4px solid var(--accent);
             padding: 1.8rem;
             margin-top: 1rem;
         }
@@ -628,6 +681,7 @@
             padding: 1.2rem;
             border-radius: 14px;
             border: 1px solid var(--border);
+            border-bottom: 3px solid var(--accent);
             transition: transform 0.2s ease;
         }
 
@@ -677,21 +731,38 @@
         }
 
         .status-pending {
-            background: #fef3c7;
-            color: #92400e;
+            background: var(--accent-soft);
+            color: #854d0e;
+            border: 1px solid var(--accent);
         }
 
         .hidden {
             display: none !important;
         }
 
-        /* Lightbox for Board Images */
-        .board-preview {
+        /* Multi-Image Board Gallery inside Viewer */
+        .board-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .board-item-box {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 0.8rem;
+            text-align: center;
+        }
+
+        .board-item-box img {
             width: 100%;
-            max-height: 70vh;
+            height: 260px;
             object-fit: contain;
-            border-radius: 12px;
             background: #0f172a;
+            border-radius: 10px;
+            cursor: zoom-in;
+            margin-bottom: 0.8rem;
         }
 
         /* Video Container */
@@ -718,7 +789,7 @@
             color: #e2e8f0;
             padding: 2.5rem 5% 1.8rem;
             margin-top: 3rem;
-            border-top: 4px solid var(--primary);
+            border-top: 4px solid var(--accent);
         }
 
         .footer-grid {
@@ -732,7 +803,7 @@
         }
 
         .footer-box h4 {
-            color: white;
+            color: var(--accent);
             font-size: 1.15rem;
             font-weight: 800;
             margin-bottom: 0.8rem;
@@ -760,7 +831,7 @@
         .dev-title {
             font-size: 1.05rem;
             font-weight: 800;
-            color: #ffffff;
+            color: var(--accent);
         }
 
         .dev-phone-row {
@@ -770,7 +841,7 @@
             background: rgba(255, 255, 255, 0.08);
             padding: 6px 16px;
             border-radius: 50px;
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(250, 204, 21, 0.35);
             font-weight: 700;
             color: #f8fafc;
             direction: ltr;
@@ -811,7 +882,7 @@
                 flex-direction: column;
                 padding: 1rem 5%;
                 border-radius: 0 0 18px 18px;
-                border-bottom: 1px solid var(--border);
+                border-bottom: 3px solid var(--accent);
                 box-shadow: 0 15px 30px rgba(0,0,0,0.08);
                 display: none;
             }
@@ -853,7 +924,7 @@
             <a class="nav-link active" id="nav-home" onclick="showSection('home')"><i class="fa-solid fa-house"></i> الرئيسية</a>
             <a class="nav-link" id="nav-courses" onclick="showSection('courses')"><i class="fa-solid fa-circle-play"></i> الكورسات والحصص</a>
             <a class="nav-link" id="nav-boards" onclick="showSection('boards')"><i class="fa-solid fa-chalkboard-user"></i> صور السبورة</a>
-            <a class="nav-link" onclick="openModal('subscribeModal')"><i class="fa-solid fa-crown" style="color: var(--accent);"></i> الاشتراك (50 ج)</a>
+            <a class="nav-link sub-highlight" onclick="openModal('subscribeModal')"><i class="fa-solid fa-crown"></i> للاشتراك</a>
             <a class="nav-link hidden" id="nav-admin" onclick="showSection('admin')"><i class="fa-solid fa-gauge-high"></i> لوحة المستر</a>
         </div>
 
@@ -881,8 +952,8 @@
                     <button class="btn btn-primary" onclick="showSection('courses')">
                         <i class="fa-solid fa-play"></i> ابدأ المذاكرة الآن
                     </button>
-                    <button class="btn btn-outline" onclick="openModal('subscribeModal')">
-                        <i class="fa-solid fa-crown"></i> اشترك بـ 50 ج.م شهرياً
+                    <button class="btn btn-accent" onclick="openModal('subscribeModal')">
+                        <i class="fa-solid fa-crown"></i> للاشتراك في المنصة
                     </button>
                     <a href="https://wa.me/201127962652" target="_blank" class="btn btn-whatsapp">
                         <i class="fa-brands fa-whatsapp"></i> تواصل مع المستر
@@ -928,7 +999,7 @@
     <div id="section-courses" class="container hidden animate-fade">
         <div class="section-header">
             <h2 class="section-title"><i class="fa-solid fa-video" style="color: var(--primary);"></i> كورسات وحصص الصف الثالث الثانوي</h2>
-            <button class="btn btn-accent" onclick="openModal('subscribeModal')"><i class="fa-solid fa-key"></i> تفعيل اشتراك الشهر (50 ج)</button>
+            <button class="btn btn-accent" onclick="openModal('subscribeModal')"><i class="fa-solid fa-key"></i> تفعيل الاشتراك</button>
         </div>
 
         <div class="tabs" id="chapter-tabs">
@@ -949,7 +1020,7 @@
             <h2 class="section-title"><i class="fa-solid fa-chalkboard-user" style="color: var(--primary);"></i> صور السبورة وشرح الحصص</h2>
             <button class="btn btn-accent" onclick="openModal('subscribeModal')"><i class="fa-solid fa-key"></i> تفعيل الاشتراك</button>
         </div>
-        <p style="color: var(--muted); margin-bottom: 1.5rem;">هنا هتلاقي كل صور السبورة والرسومات التوضيحية اللي مستر ماجد بيشرحها في الحصة بجودة عالية.</p>
+        <p style="color: var(--muted); margin-bottom: 1.5rem;">كل حصة مجمّع فيها جميع صور السبورة والرسومات التوضيحية الخاصة بيها بجودة عالية.</p>
         <div class="grid" id="boards-grid"></div>
     </div>
 
@@ -965,7 +1036,7 @@
                 <div class="num" id="stat-courses">0</div>
             </div>
             <div class="stat-box">
-                <h4>صور السبورة</h4>
+                <h4>ألبومات السبورة</h4>
                 <div class="num" id="stat-boards">0</div>
             </div>
             <div class="stat-box">
@@ -980,8 +1051,8 @@
 
         <div class="tabs">
             <button class="tab-btn active" onclick="switchAdminTab('add-course', this)">+ إضافة حصة / كورس</button>
-            <button class="tab-btn" onclick="switchAdminTab('add-board', this)">+ رفع صورة سبورة</button>
-            <button class="tab-btn" onclick="switchAdminTab('manage-students', this)">الطلاب والأكواد (50 ج)</button>
+            <button class="tab-btn" onclick="switchAdminTab('add-board', this)">+ رفع صور سبورة لحصة</button>
+            <button class="tab-btn" onclick="switchAdminTab('manage-students', this)">الطلاب والأكواد</button>
             <button class="tab-btn" onclick="switchAdminTab('settings', this)">تغيير صورة المستر</button>
         </div>
 
@@ -1014,7 +1085,7 @@
                 <div class="form-group">
                     <label>حالة الحصة</label>
                     <select id="course-free" class="form-control">
-                        <option value="false">مدفوعة (تفتح باشتراك الـ 50 جنيه)</option>
+                        <option value="false">مدفوعة (تفتح بالاشتراك)</option>
                         <option value="true">مجانية (متاحة لكل الطلاب للتجربة)</option>
                     </select>
                 </div>
@@ -1035,13 +1106,14 @@
             </table>
         </div>
 
-        <!-- Admin Tab 2: Add Board Image -->
+        <!-- Admin Tab 2: Add Multiple Board Images for One Lesson -->
         <div id="admin-tab-add-board" class="admin-panel hidden">
-            <h3 style="margin-bottom: 1rem;">إضافة صورة سبورة / ملخص حصة</h3>
+            <h3 style="margin-bottom: 0.4rem;">إضافة صور السبورة لحصة واحدة</h3>
+            <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem;">تقدر تختار أكتر من صورة مع بعض في نفس الوقت من جهازك عشان يتجمعوا في ألبوم واحد للحصة.</p>
             <form onsubmit="addNewBoard(event)">
                 <div class="form-group">
-                    <label>عنوان السبورة</label>
-                    <input type="text" id="board-title" class="form-control" placeholder="مثال: سبورة شرح الفقرة العظمية" required>
+                    <label>عنوان الحصة / السبورة</label>
+                    <input type="text" id="board-title" class="form-control" placeholder="مثال: سبورة الحصة الأولى - الدعامة في النبات" required>
                 </div>
                 <div class="form-group">
                     <label>الباب التابع له</label>
@@ -1054,22 +1126,23 @@
                     </select>
                 </div>
                 <div class="form-group">
-                    <label>اختر صورة السبورة من جهازك</label>
-                    <input type="file" id="board-file" accept="image/*" class="form-control">
+                    <label>اختر صور السبورة من جهازك (يمكنك تحديد أكتر من صورة)</label>
+                    <input type="file" id="board-files" accept="image/*" multiple class="form-control">
                 </div>
                 <div class="form-group">
-                    <label>أو ضع رابط الصورة مباشرة (اختياري)</label>
-                    <input type="url" id="board-url" class="form-control" placeholder="https://...">
+                    <label>أو ضع روابط الصور مباشرة (كل رابط في سطر منفصل - اختياري)</label>
+                    <textarea id="board-urls" class="form-control" rows="2" placeholder="https://example.com/1.jpg&#10;https://example.com/2.jpg"></textarea>
                 </div>
-                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-upload"></i> رفع صورة السبورة</button>
+                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-images"></i> نشر صور السبورة للحصة</button>
             </form>
 
-            <h4 style="margin-top: 2rem;">صور السبورة المرفوعة:</h4>
+            <h4 style="margin-top: 2rem;">ألبومات السبورة المرفوعة:</h4>
             <table>
                 <thead>
                     <tr>
-                        <th>الصورة</th>
-                        <th>العنوان</th>
+                        <th>غلاف</th>
+                        <th>عنوان الحصة</th>
+                        <th>عدد الصور</th>
                         <th>الباب</th>
                         <th>حذف</th>
                     </tr>
@@ -1096,7 +1169,7 @@
                     <tr>
                         <th>اسم الطالب</th>
                         <th>اليوزر</th>
-                        <th>حالة الاشتراك (50 ج)</th>
+                        <th>حالة الاشتراك</th>
                         <th>إجراء</th>
                     </tr>
                 </thead>
@@ -1119,12 +1192,12 @@
     <footer class="footer">
         <div class="footer-grid">
             <div class="footer-box">
-                <h4><i class="fa-solid fa-dna" style="color: #14b8a6;"></i> منصة مستر ماجد علي</h4>
+                <h4><i class="fa-solid fa-dna"></i> منصة مستر ماجد علي</h4>
                 <p>منصة متخصصة في تدريس مادة الأحياء للصف الثالث الثانوي بأحدث أساليب الشرح والتطبيق.</p>
             </div>
             <div class="footer-box">
-                <h4><i class="fa-solid fa-headset" style="color: #14b8a6;"></i> تواصل مع مستر ماجد علي</h4>
-                <p>للاستفسار عن الحصص أو تأكيد الاشتراك الشهري (50 ج.م):</p>
+                <h4><i class="fa-solid fa-headset"></i> تواصل مع مستر ماجد علي</h4>
+                <p>للاستفسار عن الحصص أو تأكيد الاشتراك الشهري:</p>
                 <a href="https://wa.me/201127962652" target="_blank" class="btn btn-whatsapp" style="padding: 0.5rem 1.1rem;">
                     <i class="fa-brands fa-whatsapp"></i> <span dir="ltr">+20 112 796 2652</span>
                 </a>
@@ -1192,10 +1265,10 @@
     <div id="subscribeModal" class="modal-backdrop">
         <div class="modal">
             <button class="close-modal" onclick="closeModal('subscribeModal')">&times;</button>
-            <h2 style="color: var(--primary); margin-bottom: 0.5rem;"><i class="fa-solid fa-crown"></i> الاشتراك الشهري (50 ج.م)</h2>
+            <h2 style="color: var(--primary); margin-bottom: 0.5rem;"><i class="fa-solid fa-crown" style="color: var(--accent-dark);"></i> الاشتراك الشهري (50 ج.م)</h2>
             <p style="color: var(--muted); font-size: 0.95rem; margin-bottom: 1.2rem;">اشترك الآن لفتح جميع حصص الأحياء وصور السبورة طوال الشهر.</p>
 
-            <div style="background: #f0fdfa; border: 1px solid var(--primary); padding: 1rem; border-radius: 12px; margin-bottom: 1.2rem;">
+            <div style="background: #fefce8; border: 1px solid var(--accent-dark); padding: 1rem; border-radius: 12px; margin-bottom: 1.2rem;">
                 <div style="font-weight: 800; color: var(--secondary); margin-bottom: 5px;">خطوات الاشتراك:</div>
                 <ol style="padding-right: 1.2rem; font-size: 0.9rem; color: var(--secondary); margin-bottom: 10px;">
                     <li>حول مبلغ <b>50 جنيه</b> فودافون كاش أو إنستا باي على رقم المستر: <b dir="ltr">+20 112 796 2652</b></li>
@@ -1223,13 +1296,12 @@
     <div id="viewerModal" class="modal-backdrop">
         <div class="modal modal-lg">
             <button class="close-modal" onclick="closeModal('viewerModal')">&times;</button>
-            <h3 id="viewer-title" style="margin-bottom: 1rem;"></h3>
+            <h3 id="viewer-title" style="margin-bottom: 1rem; border-right: 4px solid var(--accent); padding-right: 10px;"></h3>
             <div id="viewer-content"></div>
         </div>
     </div>
 
     <script>
-        // Clean Initial Data
         const defaultData = {
             users: [
                 { username: 'admin', password: '1234', name: 'مستر ماجد علي', role: 'admin', subscribed: true },
@@ -1240,11 +1312,11 @@
             boards: []
         };
 
-        let db = JSON.parse(localStorage.getItem('maged_bio_db_v2')) || defaultData;
+        let db = JSON.parse(localStorage.getItem('maged_bio_db_v3')) || defaultData;
         let currentUser = JSON.parse(localStorage.getItem('maged_bio_user')) || null;
 
         function saveDB() {
-            localStorage.setItem('maged_bio_db_v2', JSON.stringify(db));
+            localStorage.setItem('maged_bio_db_v3', JSON.stringify(db));
             renderAll();
         }
 
@@ -1331,7 +1403,7 @@
             saveDB();
             closeModal('loginModal');
             updateAuthUI();
-            alert('تم إنشاء حسابك بنجاح! يمكنك الآن تفعيل اشتراك الشهر (50 ج.م).');
+            alert('تم إنشاء حسابك بنجاح! يمكنك الآن تفعيل اشتراك الشهر.');
         }
 
         function logout() {
@@ -1396,7 +1468,7 @@
             saveDB();
             updateAuthUI();
             closeModal('subscribeModal');
-            alert('مبروك! تم تفعيل اشتراك الشهر (50 ج.م) بنجاح وفتح جميع الحصص وصور السبورة.');
+            alert('مبروك! تم تفعيل اشتراكك بنجاح وفتح جميع الحصص وصور السبورة.');
         }
 
         function requestActivation() {
@@ -1426,15 +1498,15 @@
                 <div class="card">
                     <div class="card-thumb">
                         <span class="chapter-badge">${c.chapter}</span>
-                        <i class="fa-solid fa-circle-play"></i>
-                        ${!unlocked ? `<div class="lock-overlay"><i class="fa-solid fa-lock" style="font-size:1.8rem;"></i><span>مغلق - اشتراك 50 ج</span></div>` : ''}
+                        <i class="fa-solid fa-circle-play" style="color: var(--accent);"></i>
+                        ${!unlocked ? `<div class="lock-overlay"><i class="fa-solid fa-lock" style="font-size:1.8rem;"></i><span>مغلق - متاح للمشتركين</span></div>` : ''}
                     </div>
                     <div class="card-body">
                         <div class="card-title">${c.title}</div>
                         <div class="card-desc">${c.desc || 'شرح تفصيلي لطلاب الثانوية العامة'}</div>
                         ${unlocked 
                             ? `<button class="btn btn-primary" style="width:100%;" onclick="watchCourse(${c.id})"><i class="fa-solid fa-play"></i> مشاهدة الحصة</button>`
-                            : `<button class="btn btn-accent" style="width:100%;" onclick="openModal('subscribeModal')"><i class="fa-solid fa-unlock"></i> اشترك لفتح الحصة (50 ج)</button>`
+                            : `<button class="btn btn-accent" style="width:100%;" onclick="openModal('subscribeModal')"><i class="fa-solid fa-unlock"></i> اشترك لفتح الحصة</button>`
                         }
                     </div>
                 </div>
@@ -1462,45 +1534,64 @@
                 : `<div class="empty-state"><i class="fa-solid fa-video-slash"></i><h3>لا توجد حصص في هذا القسم حالياً</h3><p>سيتم رفع حصص مستر ماجد علي قريباً.</p></div>`;
         }
 
-        // Render Boards
+        // Render Multi-Image Boards
+        function getBoardImages(b) {
+            return Array.isArray(b.images) ? b.images : (b.image ? [b.image] : []);
+        }
+
         function renderBoards() {
             if (db.boards.length === 0) {
                 document.getElementById('boards-grid').innerHTML = `
                     <div class="empty-state">
                         <i class="fa-solid fa-chalkboard"></i>
                         <h3>لا توجد صور سبورة مرفوعة حالياً</h3>
-                        <p>هنا ستظهر صور السبورة وملخصات مستر ماجد علي فور رفعها من لوحة التحكم.</p>
+                        <p>هنا ستظهر ألبومات صور السبورة لكل حصة فور رفعها من لوحة التحكم.</p>
                     </div>
                 `;
                 return;
             }
             const unlocked = canAccess(false);
-            const html = db.boards.map(b => `
-                <div class="card">
-                    <div class="card-thumb">
-                        <span class="chapter-badge">${b.chapter}</span>
-                        <img src="${b.image}" alt="${b.title}">
-                        ${!unlocked ? `<div class="lock-overlay"><i class="fa-solid fa-lock" style="font-size:1.8rem;"></i><span>مغلق - اشتراك 50 ج</span></div>` : ''}
+            const html = db.boards.map(b => {
+                const imgs = getBoardImages(b);
+                const cover = imgs[0] || '';
+                return `
+                    <div class="card">
+                        <div class="card-thumb">
+                            <span class="chapter-badge">${b.chapter}</span>
+                            <span class="count-badge"><i class="fa-solid fa-images"></i> ${imgs.length} صور</span>
+                            <img src="${cover}" alt="${b.title}">
+                            ${!unlocked ? `<div class="lock-overlay"><i class="fa-solid fa-lock" style="font-size:1.8rem;"></i><span>مغلق - متاح للمشتركين</span></div>` : ''}
+                        </div>
+                        <div class="card-body">
+                            <div class="card-title">${b.title}</div>
+                            ${unlocked 
+                                ? `<button class="btn btn-primary" style="width:100%;" onclick="viewBoard(${b.id})"><i class="fa-solid fa-images"></i> عرض صور السبورة (${imgs.length})</button>`
+                                : `<button class="btn btn-accent" style="width:100%;" onclick="openModal('subscribeModal')"><i class="fa-solid fa-unlock"></i> اشترك لعرض الصور</button>`
+                            }
+                        </div>
                     </div>
-                    <div class="card-body">
-                        <div class="card-title">${b.title}</div>
-                        ${unlocked 
-                            ? `<button class="btn btn-primary" style="width:100%;" onclick="viewBoard(${b.id})"><i class="fa-solid fa-magnifying-glass-plus"></i> عرض صورة السبورة</button>`
-                            : `<button class="btn btn-accent" style="width:100%;" onclick="openModal('subscribeModal')"><i class="fa-solid fa-unlock"></i> اشترك لعرض الصورة</button>`
-                        }
-                    </div>
-                </div>
-            `).join('');
+                `;
+            }).join('');
             document.getElementById('boards-grid').innerHTML = html;
         }
 
         function viewBoard(id) {
             const b = db.boards.find(x => x.id === id);
-            document.getElementById('viewer-title').innerText = b.title;
+            const imgs = getBoardImages(b);
+            document.getElementById('viewer-title').innerText = `${b.title} (${imgs.length} صور)`;
             document.getElementById('viewer-content').innerHTML = `
-                <img src="${b.image}" class="board-preview" alt="${b.title}">
-                <div style="margin-top:1rem; text-align:left;">
-                    <a href="${b.image}" download="${b.title}.jpg" class="btn btn-primary"><i class="fa-solid fa-download"></i> تحميل الصورة</a>
+                <div class="board-gallery-grid">
+                    ${imgs.map((imgSrc, index) => `
+                        <div class="board-item-box">
+                            <img src="${imgSrc}" onclick="window.open('${imgSrc}', '_blank')" alt="سبورة ${index + 1}">
+                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                <span style="font-weight:800; font-size:0.9rem; color:var(--secondary);">سبورة رقم ${index + 1}</span>
+                                <a href="${imgSrc}" download="${b.title}_${index + 1}.jpg" class="btn btn-primary" style="padding:0.4rem 0.9rem; font-size:0.85rem;">
+                                    <i class="fa-solid fa-download"></i> تحميل
+                                </a>
+                            </div>
+                        </div>
+                    `).join('')}
                 </div>
             `;
             openModal('viewerModal');
@@ -1538,34 +1629,50 @@
             saveDB();
         }
 
-        function addNewBoard(e) {
+        async function addNewBoard(e) {
             e.preventDefault();
             const title = document.getElementById('board-title').value;
             const chapter = document.getElementById('board-chapter').value;
-            const fileInput = document.getElementById('board-file');
-            const urlInput = document.getElementById('board-url').value;
+            const fileInput = document.getElementById('board-files');
+            const urlsText = document.getElementById('board-urls').value.trim();
 
-            if (fileInput.files && fileInput.files[0]) {
-                const reader = new FileReader();
-                reader.onload = function(ev) {
-                    db.boards.unshift({ id: Date.now(), title, chapter, image: ev.target.result });
-                    saveDB();
-                    e.target.reset();
-                    alert('تم رفع صورة السبورة بنجاح!');
-                };
-                reader.readAsDataURL(fileInput.files[0]);
-            } else if (urlInput) {
-                db.boards.unshift({ id: Date.now(), title, chapter, image: urlInput });
-                saveDB();
-                e.target.reset();
-                alert('تم إضافة صورة السبورة بنجاح!');
-            } else {
-                alert('يرجى اختيار صورة من جهازك أو وضع رابط الصورة.');
+            let collectedImages = [];
+
+            if (fileInput.files && fileInput.files.length > 0) {
+                const filePromises = Array.from(fileInput.files).map(file => {
+                    return new Promise((resolve) => {
+                        const reader = new FileReader();
+                        reader.onload = ev => resolve(ev.target.result);
+                        reader.readAsDataURL(file);
+                    });
+                });
+                const uploaded = await Promise.all(filePromises);
+                collectedImages.push(...uploaded);
             }
+
+            if (urlsText) {
+                const urlLines = urlsText.split('\n').map(u => u.trim()).filter(u => u.length > 0);
+                collectedImages.push(...urlLines);
+            }
+
+            if (collectedImages.length === 0) {
+                alert('يرجى اختيار صورة أو أكثر من جهازك، أو كتابة روابط الصور.');
+                return;
+            }
+
+            db.boards.unshift({
+                id: Date.now(),
+                title,
+                chapter,
+                images: collectedImages
+            });
+            saveDB();
+            e.target.reset();
+            alert(`تم رفع ${collectedImages.length} صورة للحصة بنجاح!`);
         }
 
         function deleteBoard(id) {
-            if (!confirm('حذف صورة السبورة؟')) return;
+            if (!confirm('حذف ألبوم السبورة بالكامل؟')) return;
             db.boards = db.boards.filter(b => b.id !== id);
             saveDB();
         }
@@ -1607,7 +1714,7 @@
                     <tr>
                         <td>${c.title}</td>
                         <td>${c.chapter}</td>
-                        <td>${c.free ? 'مجانية' : 'مدفوعة (50 ج)'}</td>
+                        <td>${c.free ? 'مجانية' : 'مدفوعة'}</td>
                         <td><button class="btn btn-danger" style="padding:4px 10px;" onclick="deleteCourse(${c.id})">حذف</button></td>
                     </tr>
                 `).join('')
@@ -1615,19 +1722,23 @@
 
             // Boards Table
             document.getElementById('admin-boards-table').innerHTML = db.boards.length 
-                ? db.boards.map(b => `
-                    <tr>
-                        <td><img src="${b.image}" style="width:50px; height:40px; object-fit:cover; border-radius:6px;"></td>
-                        <td>${b.title}</td>
-                        <td>${b.chapter}</td>
-                        <td><button class="btn btn-danger" style="padding:4px 10px;" onclick="deleteBoard(${b.id})">حذف</button></td>
-                    </tr>
-                `).join('')
-                : `<tr><td colspan="4" style="text-align:center; color:var(--muted);">لم يتم رفع أي صور سبورة بعد</td></tr>`;
+                ? db.boards.map(b => {
+                    const imgs = getBoardImages(b);
+                    return `
+                        <tr>
+                            <td><img src="${imgs[0] || ''}" style="width:50px; height:40px; object-fit:cover; border-radius:6px;"></td>
+                            <td>${b.title}</td>
+                            <td><b>${imgs.length}</b> صور</td>
+                            <td>${b.chapter}</td>
+                            <td><button class="btn btn-danger" style="padding:4px 10px;" onclick="deleteBoard(${b.id})">حذف</button></td>
+                        </tr>
+                    `;
+                }).join('')
+                : `<tr><td colspan="5" style="text-align:center; color:var(--muted);">لم يتم رفع أي صور سبورة بعد</td></tr>`;
 
             // Codes
             document.getElementById('codes-list').innerHTML = db.codes.map(code => `
-                <span style="background:#f0fdfa; border:1px solid var(--primary); color:var(--primary); padding:6px 14px; border-radius:8px; font-weight:800;">${code}</span>
+                <span style="background:var(--accent-soft); border:1px solid var(--accent-dark); color:#854d0e; padding:6px 14px; border-radius:8px; font-weight:800;">${code}</span>
             `).join('');
 
             // Students Table
