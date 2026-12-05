@@ -267,6 +267,30 @@
             gap: 10px;
         }
 
+        /* Empty State */
+        .empty-state {
+            grid-column: 1 / -1;
+            background: white;
+            border: 2px dashed var(--border);
+            border-radius: 20px;
+            padding: 3.5rem 1.5rem;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            color: var(--primary);
+            opacity: 0.7;
+            margin-bottom: 1rem;
+        }
+
+        .empty-state h3 {
+            color: var(--secondary);
+            font-size: 1.25rem;
+            margin-bottom: 0.4rem;
+        }
+
         /* Grid Cards */
         .grid {
             display: grid;
@@ -914,61 +938,23 @@
     </div>
 
     <script>
-        // Default Initial Data
+        // Clean Initial Data (No sample videos or boards)
         const defaultData = {
             users: [
                 { username: 'admin', password: '1234', name: 'مستر ماجد علي', role: 'admin', subscribed: true },
                 { username: 'student', password: '1234', name: 'طالب تجريبي', role: 'student', subscribed: true }
             ],
             codes: ['MAGED50', 'BIO2026', 'MAJED2027'],
-            courses: [
-                {
-                    id: 1,
-                    title: 'المحاضرة 1: الدعامة في النبات (الفسيولوجية والتركيبية)',
-                    chapter: 'الدعامة والحركة',
-                    video: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
-                    desc: 'شرح شامل للفرق بين الدعامة الفسيولوجية والتركيبية مع حل أهم أفكار النظام الجديد.',
-                    free: true
-                },
-                {
-                    id: 2,
-                    title: 'المحاضرة 2: الجهاز الهيكلي المحوري (الجمجمة والعمود الفقري)',
-                    chapter: 'الدعامة والحركة',
-                    video: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
-                    desc: 'تفاصيل تركيب العمود الفقري وأرقام الفقرات وأنواعها وحساب عدد العظام.',
-                    free: false
-                },
-                {
-                    id: 3,
-                    title: 'المحاضرة 3: الغدة النخامية (سيدة الغدد الصماء)',
-                    chapter: 'التنسيق الهرموني',
-                    video: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
-                    desc: 'هرمونات الجزء الغدي والجزء العصبي وتأثير زيادة ونقص كل هرمون.',
-                    free: false
-                }
-            ],
-            boards: [
-                {
-                    id: 101,
-                    title: 'سبورة ملخص الدعامة الفسيولوجية والتركيبية',
-                    chapter: 'الدعامة والحركة',
-                    image: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80'
-                },
-                {
-                    id: 102,
-                    title: 'رسم توضيحي للفقرة العظمية النموذجية',
-                    chapter: 'الدعامة والحركة',
-                    image: 'https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&w=800&q=80'
-                }
-            ]
+            courses: [],
+            boards: []
         };
 
-        // Load from LocalStorage
-        let db = JSON.parse(localStorage.getItem('maged_bio_db')) || defaultData;
+        // Load from LocalStorage (using v2 key so old sample items don't persist)
+        let db = JSON.parse(localStorage.getItem('maged_bio_db_v2')) || defaultData;
         let currentUser = JSON.parse(localStorage.getItem('maged_bio_user')) || null;
 
         function saveDB() {
-            localStorage.setItem('maged_bio_db', JSON.stringify(db));
+            localStorage.setItem('maged_bio_db_v2', JSON.stringify(db));
             renderAll();
         }
 
@@ -1176,11 +1162,23 @@
             document.querySelectorAll('#chapter-tabs .tab-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             const list = chapter === 'all' ? db.courses : db.courses.filter(c => c.chapter === chapter);
-            document.getElementById('all-courses-grid').innerHTML = list.map(createCourseCard).join('');
+            document.getElementById('all-courses-grid').innerHTML = list.length 
+                ? list.map(createCourseCard).join('')
+                : `<div class="empty-state"><i class="fa-solid fa-video-slash"></i><h3>لا توجد حصص في هذا القسم حالياً</h3><p>سيتم رفع حصص مستر ماجد علي قريباً.</p></div>`;
         }
 
         // Render Boards
         function renderBoards() {
+            if (db.boards.length === 0) {
+                document.getElementById('boards-grid').innerHTML = `
+                    <div class="empty-state">
+                        <i class="fa-solid fa-chalkboard"></i>
+                        <h3>لا توجد صور سبورة مرفوعة حالياً</h3>
+                        <p>هنا ستظهر صور السبورة وملخصات مستر ماجد علي فور رفعها من لوحة التحكم.</p>
+                    </div>
+                `;
+                return;
+            }
             const unlocked = canAccess(false);
             const html = db.boards.map(b => `
                 <div class="card">
@@ -1309,24 +1307,28 @@
             document.getElementById('stat-students').innerText = students.filter(s => s.subscribed).length;
 
             // Courses Table
-            document.getElementById('admin-courses-table').innerHTML = db.courses.map(c => `
-                <tr>
-                    <td>${c.title}</td>
-                    <td>${c.chapter}</td>
-                    <td>${c.free ? 'مجانية' : 'مدفوعة (50 ج)'}</td>
-                    <td><button class="btn btn-danger" style="padding:4px 10px;" onclick="deleteCourse(${c.id})">حذف</button></td>
-                </tr>
-            `).join('');
+            document.getElementById('admin-courses-table').innerHTML = db.courses.length 
+                ? db.courses.map(c => `
+                    <tr>
+                        <td>${c.title}</td>
+                        <td>${c.chapter}</td>
+                        <td>${c.free ? 'مجانية' : 'مدفوعة (50 ج)'}</td>
+                        <td><button class="btn btn-danger" style="padding:4px 10px;" onclick="deleteCourse(${c.id})">حذف</button></td>
+                    </tr>
+                `).join('')
+                : `<tr><td colspan="4" style="text-align:center; color:var(--muted);">لم يتم رفع أي حصص بعد</td></tr>`;
 
             // Boards Table
-            document.getElementById('admin-boards-table').innerHTML = db.boards.map(b => `
-                <tr>
-                    <td><img src="${b.image}" style="width:50px; height:40px; object-fit:cover; border-radius:6px;"></td>
-                    <td>${b.title}</td>
-                    <td>${b.chapter}</td>
-                    <td><button class="btn btn-danger" style="padding:4px 10px;" onclick="deleteBoard(${b.id})">حذف</button></td>
-                </tr>
-            `).join('');
+            document.getElementById('admin-boards-table').innerHTML = db.boards.length 
+                ? db.boards.map(b => `
+                    <tr>
+                        <td><img src="${b.image}" style="width:50px; height:40px; object-fit:cover; border-radius:6px;"></td>
+                        <td>${b.title}</td>
+                        <td>${b.chapter}</td>
+                        <td><button class="btn btn-danger" style="padding:4px 10px;" onclick="deleteBoard(${b.id})">حذف</button></td>
+                    </tr>
+                `).join('')
+                : `<tr><td colspan="4" style="text-align:center; color:var(--muted);">لم يتم رفع أي صور سبورة بعد</td></tr>`;
 
             // Codes
             document.getElementById('codes-list').innerHTML = db.codes.map(code => `
@@ -1353,8 +1355,19 @@
         }
 
         function renderAll() {
-            document.getElementById('home-courses-grid').innerHTML = db.courses.slice(0, 3).map(createCourseCard).join('');
-            document.getElementById('all-courses-grid').innerHTML = db.courses.map(createCourseCard).join('');
+            const emptyCoursesHtml = `
+                <div class="empty-state">
+                    <i class="fa-solid fa-clapperboard"></i>
+                    <h3>لا توجد حصص مرفوعة حالياً</h3>
+                    <p>سيتم إضافة حصص مستر ماجد علي هنا قريباً.</p>
+                </div>
+            `;
+            document.getElementById('home-courses-grid').innerHTML = db.courses.length 
+                ? db.courses.slice(0, 3).map(createCourseCard).join('') 
+                : emptyCoursesHtml;
+            document.getElementById('all-courses-grid').innerHTML = db.courses.length 
+                ? db.courses.map(createCourseCard).join('') 
+                : emptyCoursesHtml;
             renderBoards();
             renderAdmin();
         }
