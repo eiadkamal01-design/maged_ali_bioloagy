@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>منصة مستر ماجد علي | أحياء الثانوية العامة</title>
+    <title>منصة مستر ماجد | أحياء الثانوية العامة</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
@@ -17,12 +17,36 @@
             --accent-soft: #fef9c3;
             --whatsapp: #25D366;
             --bg: #f8fafc;
-            --card: #ffffff;
+            --surface: #ffffff;
+            --surface-2: #f1f5f9;
             --text: #0f172a;
             --muted: #64748b;
             --danger: #ef4444;
             --success: #10b981;
             --border: #e2e8f0;
+            --hero-bg: linear-gradient(135deg, #f0fdfa 0%, #fefce8 55%, #e0f2fe 100%);
+            --nav-bg: rgba(255, 255, 255, 0.97);
+            --btn-accent-text: #1e293b;
+        }
+
+        /* NIGHT MODE: BLACK & RED THEME */
+        body.night-mode {
+            --primary: #dc2626;
+            --primary-dark: #b91c1c;
+            --primary-light: rgba(220, 38, 38, 0.18);
+            --secondary: #f8fafc;
+            --accent: #ef4444;
+            --accent-dark: #dc2626;
+            --accent-soft: rgba(239, 68, 68, 0.16);
+            --bg: #08080a;
+            --surface: #121216;
+            --surface-2: #1c1c22;
+            --text: #f8fafc;
+            --muted: #a1a1aa;
+            --border: #27272f;
+            --hero-bg: linear-gradient(135deg, #09090b 0%, #1a0808 55%, #0d0d10 100%);
+            --nav-bg: rgba(14, 14, 18, 0.97);
+            --btn-accent-text: #ffffff;
         }
 
         * {
@@ -40,6 +64,7 @@
             display: flex;
             flex-direction: column;
             min-height: 100vh;
+            transition: background-color 0.35s ease, color 0.35s ease;
         }
 
         @keyframes fadeUp {
@@ -52,18 +77,78 @@
             50% { transform: translateY(-8px); }
         }
 
-        @keyframes pulseGlow {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.45); }
-            50% { box-shadow: 0 0 0 10px rgba(250, 204, 21, 0); }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
         }
 
         .animate-fade {
-            animation: fadeUp 0.55s ease-out forwards;
+            animation: fadeUp 0.5s ease-out forwards;
+        }
+
+        /* LOCKED AUTH GATE SCREEN */
+        #auth-gate {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem 1rem;
+            background: var(--hero-bg);
+            position: relative;
+        }
+
+        .gate-top-bar {
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            z-index: 10;
+        }
+
+        .auth-gate-card {
+            background: var(--surface);
+            border: 2px solid var(--accent);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 460px;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+            animation: fadeUp 0.45s ease-out;
+        }
+
+        .gate-banner {
+            width: 100%;
+            max-height: 270px;
+            object-fit: cover;
+            display: block;
+            border-bottom: 3px solid var(--accent);
+        }
+
+        .auth-gate-body {
+            padding: 1.6rem 1.8rem 2rem;
+        }
+
+        .login-error-box {
+            background: rgba(239, 68, 68, 0.14);
+            border: 1.5px solid #ef4444;
+            color: #ef4444;
+            padding: 0.7rem 1rem;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 0.92rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            display: none;
+            animation: shake 0.35s ease;
+        }
+
+        .login-error-box.show {
+            display: block;
         }
 
         /* Navbar */
         .navbar {
-            background: rgba(255, 255, 255, 0.97);
+            background: var(--nav-bg);
             backdrop-filter: blur(12px);
             border-bottom: 3px solid var(--accent);
             position: sticky;
@@ -74,7 +159,7 @@
             justify-content: space-between;
             align-items: center;
             gap: 8px;
-            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
             transition: all 0.3s ease;
         }
 
@@ -86,19 +171,14 @@
             font-size: 1.15rem;
             color: var(--primary);
             cursor: pointer;
-            transition: transform 0.25s ease;
             flex-shrink: 0;
-        }
-
-        .brand:hover {
-            transform: scale(1.02);
         }
 
         .brand-icon {
             width: 42px;
             height: 42px;
             flex-shrink: 0;
-            background: linear-gradient(135deg, var(--primary), #14b8a6);
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
             color: var(--accent);
             border: 2px solid var(--accent);
             border-radius: 13px;
@@ -106,55 +186,56 @@
             align-items: center;
             justify-content: center;
             font-size: 1.3rem;
-            animation: pulseGlow 2.8s infinite;
+        }
+
+        body.night-mode .brand-icon {
+            color: #ffffff;
         }
 
         .nav-menu {
             display: flex;
-            gap: 0.5rem;
+            gap: 0.45rem;
             align-items: center;
-            background: #f1f5f9;
+            background: var(--surface-2);
             padding: 5px;
             border-radius: 14px;
-            border: 1px solid #e2e8f0;
+            border: 1px solid var(--border);
         }
 
         .nav-link {
             text-decoration: none;
-            color: var(--secondary);
+            color: var(--text);
             font-weight: 700;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             cursor: pointer;
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-            padding: 7px 13px;
+            transition: all 0.25s ease;
+            padding: 7px 12px;
             border-radius: 10px;
             display: inline-flex;
             align-items: center;
-            gap: 7px;
+            gap: 6px;
             white-space: nowrap;
         }
 
         .nav-link:hover {
             color: var(--primary);
             background: var(--accent-soft);
-            transform: translateY(-1px);
         }
 
         .nav-link.active {
-            color: white;
+            color: #ffffff;
             background: var(--primary);
-            box-shadow: 0 4px 10px rgba(15, 118, 110, 0.25);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
         }
 
         .nav-link.sub-highlight {
             background: var(--accent-soft);
-            color: #854d0e;
+            color: var(--primary-dark);
             border: 1px solid var(--accent);
         }
 
-        .nav-link.sub-highlight:hover {
-            background: var(--accent);
-            color: var(--secondary);
+        body.night-mode .nav-link.sub-highlight {
+            color: #fca5a5;
         }
 
         .nav-actions {
@@ -162,6 +243,28 @@
             align-items: center;
             gap: 8px;
             flex-shrink: 0;
+        }
+
+        .theme-btn {
+            background: var(--surface-2);
+            border: 1.5px solid var(--accent);
+            color: var(--text);
+            width: 40px;
+            height: 40px;
+            border-radius: 11px;
+            font-size: 1.05rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.25s;
+            flex-shrink: 0;
+        }
+
+        .theme-btn:hover {
+            background: var(--primary);
+            color: #ffffff;
+            transform: rotate(15deg);
         }
 
         .user-chip {
@@ -178,7 +281,7 @@
             font-weight: 800;
             font-size: 0.85rem;
             line-height: 1.2;
-            max-width: 120px;
+            max-width: 110px;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
@@ -192,14 +295,9 @@
             height: 40px;
             border-radius: 11px;
             font-size: 1.15rem;
-            color: var(--secondary);
+            color: var(--text);
             cursor: pointer;
-            transition: 0.2s;
             flex-shrink: 0;
-        }
-
-        .mobile-toggle:hover {
-            background: var(--accent);
         }
 
         /* Buttons */
@@ -210,7 +308,7 @@
             font-weight: 800;
             font-size: 0.95rem;
             cursor: pointer;
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.25s ease;
             display: inline-flex;
             align-items: center;
             gap: 8px;
@@ -224,61 +322,56 @@
 
         .btn-primary {
             background: var(--primary);
-            color: white;
-            box-shadow: 0 4px 14px rgba(15, 118, 110, 0.25);
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
         }
 
         .btn-primary:hover {
             background: var(--primary-dark);
             transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(15, 118, 110, 0.35);
         }
 
         .btn-outline {
-            background: white;
+            background: var(--surface);
             border: 2px solid var(--primary);
             color: var(--primary);
         }
 
         .btn-outline:hover {
             background: var(--primary);
-            color: white;
-            transform: translateY(-2px);
+            color: #ffffff;
         }
 
         .btn-accent {
             background: var(--accent);
-            color: var(--secondary);
-            box-shadow: 0 4px 14px rgba(250, 204, 21, 0.35);
+            color: var(--btn-accent-text);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
         }
 
         .btn-accent:hover {
             background: var(--accent-dark);
             transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(250, 204, 21, 0.45);
         }
 
         .btn-whatsapp {
             background: var(--whatsapp);
-            color: white;
-            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.28);
+            color: #ffffff;
         }
 
         .btn-whatsapp:hover {
             background: #20bd5a;
             transform: translateY(-2px);
-            box-shadow: 0 8px 18px rgba(37, 211, 102, 0.38);
         }
 
         .btn-danger {
             background: var(--danger);
-            color: white;
+            color: #ffffff;
         }
 
         /* Hero Section */
         .hero {
             padding: 3.5rem 5%;
-            background: linear-gradient(135deg, #f0fdfa 0%, #fefce8 55%, #e0f2fe 100%);
+            background: var(--hero-bg);
             display: grid;
             grid-template-columns: 1.2fr 0.8fr;
             gap: 2.5rem;
@@ -291,20 +384,23 @@
             align-items: center;
             gap: 6px;
             background: var(--accent-soft);
-            color: #854d0e;
+            color: var(--primary-dark);
             border: 1px solid var(--accent);
             padding: 6px 15px;
             border-radius: 50px;
             font-weight: 800;
             font-size: 0.85rem;
-            box-shadow: 0 2px 10px rgba(250, 204, 21, 0.2);
             margin-bottom: 1rem;
+        }
+
+        body.night-mode .badge {
+            color: #fca5a5;
         }
 
         .hero h1 {
             font-size: 2.6rem;
             font-weight: 900;
-            color: var(--secondary);
+            color: var(--text);
             line-height: 1.3;
             margin-bottom: 1rem;
         }
@@ -313,19 +409,6 @@
             color: var(--primary);
             position: relative;
             display: inline-block;
-        }
-
-        .hero h1 span::after {
-            content: '';
-            position: absolute;
-            bottom: 4px;
-            right: 0;
-            width: 100%;
-            height: 8px;
-            background: var(--accent);
-            opacity: 0.55;
-            z-index: -1;
-            border-radius: 4px;
         }
 
         .hero p {
@@ -342,7 +425,7 @@
         }
 
         .price-tag {
-            background: white;
+            background: var(--surface);
             border: 2px solid var(--accent);
             padding: 1rem 1.5rem;
             border-radius: 16px;
@@ -350,39 +433,28 @@
             display: inline-flex;
             align-items: center;
             gap: 15px;
-            box-shadow: 0 8px 20px rgba(250, 204, 21, 0.18);
-            transition: transform 0.3s ease;
-        }
-
-        .price-tag:hover {
-            transform: translateY(-3px);
         }
 
         .price-num {
             font-size: 1.9rem;
             font-weight: 900;
             background: var(--accent);
-            color: var(--secondary);
+            color: var(--btn-accent-text);
             padding: 2px 14px;
             border-radius: 12px;
         }
 
         .teacher-card {
-            background: white;
+            background: var(--surface);
             padding: 1.2rem;
             border-radius: 24px;
             border: 2px solid var(--accent);
-            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
             text-align: center;
             position: relative;
             max-width: 380px;
             margin: 0 auto;
             animation: floatSlow 5s ease-in-out infinite;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .teacher-card:hover {
-            box-shadow: 0 25px 50px rgba(250, 204, 21, 0.25);
         }
 
         .teacher-img {
@@ -390,7 +462,7 @@
             height: 360px;
             object-fit: cover;
             border-radius: 18px;
-            background: #e2e8f0;
+            background: var(--surface-2);
         }
 
         .teacher-info {
@@ -400,7 +472,7 @@
         .teacher-info h3 {
             font-size: 1.35rem;
             font-weight: 800;
-            color: var(--secondary);
+            color: var(--text);
         }
 
         .teacher-info span {
@@ -430,7 +502,7 @@
         .section-title {
             font-size: 1.6rem;
             font-weight: 900;
-            color: var(--secondary);
+            color: var(--text);
             display: flex;
             align-items: center;
             gap: 10px;
@@ -441,17 +513,12 @@
         /* Empty State */
         .empty-state {
             grid-column: 1 / -1;
-            background: white;
+            background: var(--surface);
             border: 2px dashed var(--accent-dark);
             border-radius: 20px;
             padding: 3.5rem 1.5rem;
             text-align: center;
             color: var(--muted);
-            transition: border-color 0.3s ease;
-        }
-
-        .empty-state:hover {
-            border-color: var(--primary);
         }
 
         .empty-state i {
@@ -461,7 +528,7 @@
         }
 
         .empty-state h3 {
-            color: var(--secondary);
+            color: var(--text);
             font-size: 1.25rem;
             margin-bottom: 0.4rem;
         }
@@ -474,29 +541,29 @@
         }
 
         .card {
-            background: var(--card);
+            background: var(--surface);
             border-radius: 18px;
             border: 1px solid var(--border);
             overflow: hidden;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.3s ease;
             display: flex;
             flex-direction: column;
         }
 
         .card:hover {
             transform: translateY(-6px);
-            box-shadow: 0 16px 32px rgba(15, 23, 42, 0.08);
+            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.14);
             border-color: var(--accent);
         }
 
         .card-thumb {
             height: 190px;
-            background: linear-gradient(135deg, #0f766e, #0284c7);
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
             position: relative;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: white;
+            color: #ffffff;
             font-size: 3rem;
             overflow: hidden;
         }
@@ -516,9 +583,9 @@
             position: absolute;
             top: 12px;
             right: 12px;
-            background: rgba(15, 23, 42, 0.85);
+            background: rgba(10, 10, 14, 0.85);
             color: var(--accent);
-            border: 1px solid rgba(250, 204, 21, 0.4);
+            border: 1px solid var(--accent);
             padding: 4px 12px;
             border-radius: 50px;
             font-size: 0.8rem;
@@ -531,19 +598,18 @@
             bottom: 12px;
             left: 12px;
             background: var(--accent);
-            color: var(--secondary);
+            color: var(--btn-accent-text);
             padding: 3px 11px;
             border-radius: 50px;
             font-size: 0.8rem;
             font-weight: 800;
             z-index: 2;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
         }
 
         .lock-overlay {
             position: absolute;
             inset: 0;
-            background: rgba(15, 23, 42, 0.78);
+            background: rgba(10, 10, 14, 0.82);
             backdrop-filter: blur(4px);
             display: flex;
             flex-direction: column;
@@ -566,7 +632,7 @@
             font-size: 1.15rem;
             font-weight: 800;
             margin-bottom: 0.5rem;
-            color: var(--secondary);
+            color: var(--text);
         }
 
         .card-desc {
@@ -588,10 +654,10 @@
             padding: 8px 18px;
             border-radius: 50px;
             border: 1px solid var(--border);
-            background: white;
+            background: var(--surface);
             font-weight: 700;
             cursor: pointer;
-            color: var(--secondary);
+            color: var(--text);
             transition: all 0.25s ease;
         }
 
@@ -602,16 +668,15 @@
 
         .tab-btn.active {
             background: var(--primary);
-            color: white;
+            color: #ffffff;
             border-color: var(--primary);
-            box-shadow: 0 4px 10px rgba(15, 118, 110, 0.25);
         }
 
         /* Modals */
         .modal-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(15, 23, 42, 0.65);
+            background: rgba(0, 0, 0, 0.72);
             backdrop-filter: blur(5px);
             display: none;
             align-items: center;
@@ -625,7 +690,8 @@
         }
 
         .modal {
-            background: white;
+            background: var(--surface);
+            color: var(--text);
             border-radius: 22px;
             border-top: 5px solid var(--accent);
             width: 100%;
@@ -634,7 +700,7 @@
             position: relative;
             max-height: 90vh;
             overflow-y: auto;
-            box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.35);
             animation: fadeUp 0.3s ease-out;
         }
 
@@ -646,7 +712,8 @@
             position: absolute;
             top: 15px;
             left: 15px;
-            background: #f1f5f9;
+            background: var(--surface-2);
+            color: var(--text);
             border: none;
             width: 36px;
             height: 36px;
@@ -658,7 +725,7 @@
 
         .close-modal:hover {
             background: var(--danger);
-            color: white;
+            color: #ffffff;
         }
 
         /* Forms */
@@ -671,6 +738,7 @@
             font-weight: 700;
             margin-bottom: 0.4rem;
             font-size: 0.9rem;
+            color: var(--text);
         }
 
         .form-control {
@@ -679,6 +747,8 @@
             border: 1px solid var(--border);
             border-radius: 10px;
             font-size: 0.95rem;
+            background: var(--surface-2);
+            color: var(--text);
             outline: none;
             transition: border-color 0.2s, box-shadow 0.2s;
         }
@@ -688,9 +758,103 @@
             box-shadow: 0 0 0 3px var(--primary-light);
         }
 
+        /* Exam Builder & Taking Styles */
+        .question-builder-card {
+            background: var(--surface-2);
+            border: 1.5px solid var(--border);
+            border-right: 4px solid var(--primary);
+            border-radius: 14px;
+            padding: 1.2rem;
+            margin-bottom: 1.2rem;
+            position: relative;
+        }
+
+        .exam-q-box {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.3rem;
+            margin-bottom: 1.3rem;
+        }
+
+        .exam-q-img {
+            width: 100%;
+            max-height: 320px;
+            object-fit: contain;
+            background: #000;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            cursor: zoom-in;
+        }
+
+        .choice-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 0.8rem;
+        }
+
+        .choice-btn {
+            background: var(--surface);
+            border: 2px solid var(--border);
+            color: var(--text);
+            padding: 0.8rem 1rem;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.2s;
+        }
+
+        .choice-btn:hover {
+            border-color: var(--primary);
+        }
+
+        .choice-btn.selected {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+        }
+
+        .choice-btn.correct-ans {
+            background: #10b981 !important;
+            border-color: #10b981 !important;
+            color: #ffffff !important;
+        }
+
+        .choice-btn.wrong-ans {
+            background: #ef4444 !important;
+            border-color: #ef4444 !important;
+            color: #ffffff !important;
+        }
+
+        .choice-letter {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(128, 128, 128, 0.18);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+        }
+
+        .score-banner {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #ffffff;
+            padding: 1.5rem;
+            border-radius: 16px;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            border: 2px solid var(--accent);
+        }
+
         /* Admin Panel */
         .admin-panel {
-            background: white;
+            background: var(--surface);
             border-radius: 20px;
             border: 1px solid var(--border);
             border-top: 4px solid var(--accent);
@@ -700,22 +864,17 @@
 
         .admin-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             gap: 1rem;
             margin-bottom: 2rem;
         }
 
         .stat-box {
-            background: #f8fafc;
+            background: var(--surface-2);
             padding: 1.2rem;
             border-radius: 14px;
             border: 1px solid var(--border);
             border-bottom: 3px solid var(--accent);
-            transition: transform 0.2s ease;
-        }
-
-        .stat-box:hover {
-            transform: translateY(-3px);
         }
 
         .stat-box h4 {
@@ -743,7 +902,7 @@
         }
 
         th {
-            background: #f8fafc;
+            background: var(--surface-2);
             font-weight: 800;
         }
 
@@ -762,15 +921,19 @@
 
         .status-pending {
             background: var(--accent-soft);
-            color: #854d0e;
+            color: var(--primary-dark);
             border: 1px solid var(--accent);
+        }
+
+        body.night-mode .status-pending {
+            color: #fca5a5;
         }
 
         .hidden {
             display: none !important;
         }
 
-        /* Multi-Image Board Gallery inside Viewer */
+        /* Multi-Image Board Gallery */
         .board-gallery-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -778,7 +941,7 @@
         }
 
         .board-item-box {
-            background: #f8fafc;
+            background: var(--surface-2);
             border: 1px solid var(--border);
             border-radius: 14px;
             padding: 0.8rem;
@@ -789,7 +952,7 @@
             width: 100%;
             height: 260px;
             object-fit: contain;
-            background: #0f172a;
+            background: #000;
             border-radius: 10px;
             cursor: zoom-in;
             margin-bottom: 0.8rem;
@@ -815,7 +978,7 @@
 
         /* Footer */
         .footer {
-            background: var(--secondary);
+            background: #111318;
             color: #e2e8f0;
             padding: 2.5rem 5% 1.8rem;
             margin-top: 3rem;
@@ -871,7 +1034,7 @@
             background: rgba(255, 255, 255, 0.08);
             padding: 6px 16px;
             border-radius: 50px;
-            border: 1px solid rgba(250, 204, 21, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.2);
             font-weight: 700;
             color: #f8fafc;
             direction: ltr;
@@ -879,7 +1042,7 @@
 
         .wa-mini-btn {
             background: var(--whatsapp);
-            color: white;
+            color: #ffffff;
             padding: 4px 12px;
             border-radius: 50px;
             font-size: 0.85rem;
@@ -892,12 +1055,7 @@
             direction: rtl;
         }
 
-        .wa-mini-btn:hover {
-            background: #20bd5a;
-            transform: scale(1.05);
-        }
-
-        @media (max-width: 900px) {
+        @media (max-width: 960px) {
             .mobile-toggle {
                 display: flex;
                 align-items: center;
@@ -916,7 +1074,7 @@
                 display: none;
             }
             .user-chip-name {
-                max-width: 85px;
+                max-width: 80px;
                 font-size: 0.78rem;
             }
             .nav-menu {
@@ -924,12 +1082,12 @@
                 top: 100%;
                 right: 0;
                 left: 0;
-                background: white;
+                background: var(--surface);
                 flex-direction: column;
                 padding: 1rem 5%;
                 border-radius: 0 0 18px 18px;
                 border-bottom: 3px solid var(--accent);
-                box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+                box-shadow: 0 15px 30px rgba(0,0,0,0.2);
                 display: none;
             }
             .nav-menu.open {
@@ -951,360 +1109,453 @@
             .hero h1 {
                 font-size: 2rem;
             }
+            .choice-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- Navbar -->
-    <nav class="navbar">
-        <div class="brand" onclick="showSection('home')">
-            <div class="brand-icon"><i class="fa-solid fa-dna"></i></div>
-            <div>
-                <div style="line-height: 1.2;">مستر ماجد علي</div>
-                <div class="brand-sub" style="font-size: 0.75rem; color: var(--muted); font-weight: 700;">أحياء الثانوية العامة</div>
-            </div>
-        </div>
-
-        <div class="nav-menu" id="nav-menu">
-            <a class="nav-link active" id="nav-home" onclick="showSection('home')"><i class="fa-solid fa-house"></i> الرئيسية</a>
-            <a class="nav-link" id="nav-courses" onclick="showSection('courses')"><i class="fa-solid fa-circle-play"></i> الكورسات والحصص</a>
-            <a class="nav-link" id="nav-boards" onclick="showSection('boards')"><i class="fa-solid fa-chalkboard-user"></i> صور السبورة</a>
-            <a class="nav-link sub-highlight" onclick="openModal('subscribeModal')"><i class="fa-solid fa-crown"></i> للاشتراك</a>
-            <a class="nav-link hidden" id="nav-admin" onclick="showSection('admin')"><i class="fa-solid fa-gauge-high"></i> لوحة المستر</a>
-        </div>
-
-        <div class="nav-actions">
-            <div id="auth-area">
-                <button class="btn btn-primary" style="padding: 0.5rem 0.9rem; font-size: 0.85rem;" onclick="openModal('loginModal')">
-                    <i class="fa-solid fa-right-to-bracket"></i> دخول
-                </button>
-            </div>
-            <button class="mobile-toggle" onclick="toggleMobileMenu()" aria-label="القائمة">
-                <i class="fa-solid fa-bars"></i>
+    <!-- MANDATORY AUTH GATE (Blocks browsing until logged in) -->
+    <div id="auth-gate">
+        <div class="gate-top-bar">
+            <button class="theme-btn" onclick="toggleNightMode()" title="الوضع الليلي (أسمر وأحمر)">
+                <i class="fa-solid fa-moon" id="gate-theme-icon"></i>
             </button>
         </div>
-    </nav>
 
-    <!-- HOME SECTION -->
-    <div id="section-home" class="animate-fade">
-        <section class="hero">
-            <div>
-                <div class="badge"><i class="fa-solid fa-microscope"></i> الصف الثالث الثانوي 2026 - 2027</div>
-                <h1>افهم الأحياء صح وقفل المادة مع <span>مستر ماجد علي</span></h1>
-                <p>شرح مبسط ومفصل لجميع أبواب منهج الأحياء للثانوية العامة، حصص مسجلة بأعلى جودة، وملخصات وصور السبورة لكل حصة أول بأول.</p>
-                
-                <div class="hero-actions">
-                    <button class="btn btn-primary" onclick="showSection('courses')">
-                        <i class="fa-solid fa-play"></i> ابدأ المذاكرة الآن
-                    </button>
-                    <button class="btn btn-accent" onclick="openModal('subscribeModal')">
-                        <i class="fa-solid fa-crown"></i> للاشتراك في المنصة
-                    </button>
-                    <a href="https://wa.me/201127962652" target="_blank" class="btn btn-whatsapp">
-                        <i class="fa-brands fa-whatsapp"></i> تواصل مع المستر
-                    </a>
+        <div class="auth-gate-card">
+            <img id="login-banner-img" src="login-banner.jpg" onerror="this.src='maged.jpg'; this.onerror=function(){this.style.display='none';};" alt="منصة مستر ماجد" class="gate-banner">
+            
+            <div class="auth-gate-body">
+                <div style="text-align: center; margin-bottom: 1.2rem;">
+                    <h2 id="auth-gate-title" style="font-weight: 900; color: var(--primary);">منصة مستر ماجد</h2>
+                    <p id="auth-gate-sub" style="color: var(--muted); font-size: 0.9rem;">سجل دخولك أو أنشئ حساب طالب لفتح المنصة</p>
                 </div>
 
-                <div class="price-tag">
-                    <div>
-                        <div style="font-weight: 800; color: var(--secondary);">الاشتراك الشهري الشامل</div>
-                        <div style="font-size: 0.85rem; color: var(--muted);">فتح جميع الحصص + صور السبورة</div>
+                <div id="login-error-msg" class="login-error-box">
+                    <i class="fa-solid fa-circle-exclamation"></i> اليوزر غلط او كلمه السر
+                </div>
+
+                <!-- Login Form -->
+                <form id="login-form" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>اسم المستخدم (Username)</label>
+                        <input type="text" id="login-user" class="form-control" placeholder="اكتب اليوزر الخاص بك" required>
                     </div>
-                    <div class="price-num">50 ج.م</div>
+                    <div class="form-group">
+                        <label>الرقم السري (Password)</label>
+                        <input type="password" id="login-pass" class="form-control" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.8rem;">
+                        <i class="fa-solid fa-right-to-bracket"></i> دخول إلى المنصة
+                    </button>
+                    <p style="text-align: center; margin-top: 1rem; font-size: 0.92rem;">
+                        معندكش حساب؟ <a href="#" onclick="toggleAuthMode(event)" style="color: var(--primary); font-weight: 800;">اعمل حساب جديد الآن</a>
+                    </p>
+                </form>
+
+                <!-- Register Form -->
+                <form id="register-form" class="hidden" onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label>اسم الطالب ثلاثي</label>
+                        <input type="text" id="reg-name" class="form-control" placeholder="مثال: أحمد محمد علي" required>
+                    </div>
+                    <div class="form-group">
+                        <label>اسم المستخدم (للدخول به)</label>
+                        <input type="text" id="reg-user" class="form-control" placeholder="مثال: ahmed2026" required>
+                    </div>
+                    <div class="form-group">
+                        <label>الرقم السري</label>
+                        <input type="password" id="reg-pass" class="form-control" placeholder="اختر رقم سري" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.8rem;">
+                        <i class="fa-solid fa-user-plus"></i> إنشاء حساب وفتح المنصة
+                    </button>
+                    <p style="text-align: center; margin-top: 1rem; font-size: 0.92rem;">
+                        عندك حساب بالفعل؟ <a href="#" onclick="toggleAuthMode(event)" style="color: var(--primary); font-weight: 800;">تسجيل الدخول</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN PLATFORM WRAPPER (Hidden until logged in) -->
+    <div id="platform-app" class="hidden" style="display: flex; flex-direction: column; min-height: 100vh;">
+
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="brand" onclick="showSection('home')">
+                <div class="brand-icon"><i class="fa-solid fa-dna"></i></div>
+                <div>
+                    <div style="line-height: 1.2;">منصة مستر ماجد</div>
+                    <div class="brand-sub" style="font-size: 0.75rem; color: var(--muted); font-weight: 700;">أحياء الثانوية العامة</div>
                 </div>
             </div>
 
-            <div>
-                <div class="teacher-card">
-                    <img id="teacher-photo" src="maged.jpg" onerror="this.src='https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80'" alt="مستر ماجد علي" class="teacher-img">
-                    <div class="teacher-info">
-                        <h3>مستر ماجد علي</h3>
-                        <span>خبير تدريس مادة الأحياء - ثانوي عام</span>
-                        <div style="margin-top: 8px;">
-                            <a href="https://wa.me/201127962652" target="_blank" class="wa-mini-btn">
-                                <i class="fa-brands fa-whatsapp"></i> <span dir="ltr">+20 112 796 2652</span>
-                            </a>
+            <div class="nav-menu" id="nav-menu">
+                <a class="nav-link active" id="nav-home" onclick="showSection('home')"><i class="fa-solid fa-house"></i> الرئيسية</a>
+                <a class="nav-link" id="nav-courses" onclick="showSection('courses')"><i class="fa-solid fa-circle-play"></i> الحصص</a>
+                <a class="nav-link" id="nav-boards" onclick="showSection('boards')"><i class="fa-solid fa-chalkboard-user"></i> صور السبورة</a>
+                <a class="nav-link" id="nav-exams" onclick="showSection('exams')"><i class="fa-solid fa-file-pen"></i> الامتحانات</a>
+                <a class="nav-link sub-highlight" onclick="openModal('subscribeModal')"><i class="fa-solid fa-crown"></i> للاشتراك</a>
+                <a class="nav-link hidden" id="nav-admin" onclick="showSection('admin')"><i class="fa-solid fa-gauge-high"></i> لوحة المستر</a>
+            </div>
+
+            <div class="nav-actions">
+                <button class="theme-btn" onclick="toggleNightMode()" title="تبديل الوضع الليلي (أسمر مع أحمر)">
+                    <i class="fa-solid fa-moon" id="nav-theme-icon"></i>
+                </button>
+                <div id="auth-area"></div>
+                <button class="mobile-toggle" onclick="toggleMobileMenu()" aria-label="القائمة">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- HOME SECTION -->
+        <div id="section-home" class="animate-fade">
+            <section class="hero">
+                <div>
+                    <div class="badge"><i class="fa-solid fa-microscope"></i> الصف الثالث الثانوي 2026 - 2027</div>
+                    <h1>افهم الأحياء صح وقفل المادة في <span>منصة مستر ماجد</span></h1>
+                    <p>شرح مبسط ومفصل لجميع أبواب منهج الأحياء للثانوية العامة، حصص مسجلة، صور السبورة لكل حصة، وامتحانات أونلاين بتصحيح تلقائي فوري.</p>
+                    
+                    <div class="hero-actions">
+                        <button class="btn btn-primary" onclick="showSection('courses')">
+                            <i class="fa-solid fa-play"></i> الحصص والشرح
+                        </button>
+                        <button class="btn btn-accent" onclick="showSection('exams')">
+                            <i class="fa-solid fa-file-pen"></i> الامتحانات
+                        </button>
+                        <a href="https://wa.me/201127962652" target="_blank" class="btn btn-whatsapp">
+                            <i class="fa-brands fa-whatsapp"></i> تواصل مع المستر
+                        </a>
+                    </div>
+
+                    <div class="price-tag">
+                        <div>
+                            <div style="font-weight: 800; color: var(--text);">الاشتراك الشهري الشامل</div>
+                            <div style="font-size: 0.85rem; color: var(--muted);">فتح الحصص + صور السبورة + الامتحانات</div>
+                        </div>
+                        <div class="price-num">50 ج.م</div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="teacher-card">
+                        <img id="teacher-photo" src="maged.jpg" onerror="this.src='login-banner.jpg'" alt="منصة مستر ماجد" class="teacher-img">
+                        <div class="teacher-info">
+                            <h3>منصة مستر ماجد</h3>
+                            <span>خبير تدريس مادة الأحياء - ثانوي عام</span>
+                            <div style="margin-top: 8px;">
+                                <a href="https://wa.me/201127962652" target="_blank" class="wa-mini-btn">
+                                    <i class="fa-brands fa-whatsapp"></i> <span dir="ltr">+20 112 796 2652</span>
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <!-- Preview Courses on Home -->
-        <div class="container">
+            <!-- Preview Courses on Home -->
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fa-solid fa-book-open" style="color: var(--primary);"></i> أحدث الحصص المضافة</h2>
+                    <button class="btn btn-outline" onclick="showSection('courses')">عرض كل الحصص</button>
+                </div>
+                <div class="grid" id="home-courses-grid"></div>
+            </div>
+        </div>
+
+        <!-- COURSES SECTION -->
+        <div id="section-courses" class="container hidden animate-fade">
             <div class="section-header">
-                <h2 class="section-title"><i class="fa-solid fa-book-open" style="color: var(--primary);"></i> أحدث الحصص المضافة</h2>
-                <button class="btn btn-outline" onclick="showSection('courses')">عرض كل الحصص</button>
-            </div>
-            <div class="grid" id="home-courses-grid"></div>
-        </div>
-    </div>
-
-    <!-- COURSES SECTION -->
-    <div id="section-courses" class="container hidden animate-fade">
-        <div class="section-header">
-            <h2 class="section-title"><i class="fa-solid fa-video" style="color: var(--primary);"></i> كورسات وحصص الصف الثالث الثانوي</h2>
-            <button class="btn btn-accent" onclick="openModal('subscribeModal')"><i class="fa-solid fa-key"></i> تفعيل الاشتراك</button>
-        </div>
-
-        <div class="tabs" id="chapter-tabs">
-            <button class="tab-btn active" onclick="filterCourses('all', this)">الكل</button>
-            <button class="tab-btn" onclick="filterCourses('الدعامة والحركة', this)">الدعامة والحركة</button>
-            <button class="tab-btn" onclick="filterCourses('التنسيق الهرموني', this)">التنسيق الهرموني</button>
-            <button class="tab-btn" onclick="filterCourses('التكاثر', this)">التكاثر</button>
-            <button class="tab-btn" onclick="filterCourses('المناعة', this)">المناعة</button>
-            <button class="tab-btn" onclick="filterCourses('DNA والبيولوجيا الجزيئية', this)">DNA والبيولوجيا الجزيئية</button>
-        </div>
-
-        <div class="grid" id="all-courses-grid"></div>
-    </div>
-
-    <!-- BOARDS (IMAGES) SECTION -->
-    <div id="section-boards" class="container hidden animate-fade">
-        <div class="section-header">
-            <h2 class="section-title"><i class="fa-solid fa-chalkboard-user" style="color: var(--primary);"></i> صور السبورة وشرح الحصص</h2>
-            <button class="btn btn-accent" onclick="openModal('subscribeModal')"><i class="fa-solid fa-key"></i> تفعيل الاشتراك</button>
-        </div>
-        <p style="color: var(--muted); margin-bottom: 1.5rem;">كل حصة مجمّع فيها جميع صور السبورة والرسومات التوضيحية الخاصة بيها بجودة عالية.</p>
-        <div class="grid" id="boards-grid"></div>
-    </div>
-
-    <!-- ADMIN DASHBOARD SECTION -->
-    <div id="section-admin" class="container hidden animate-fade">
-        <div class="section-header">
-            <h2 class="section-title"><i class="fa-solid fa-screwdriver-wrench" style="color: var(--primary);"></i> لوحة تحكم مستر ماجد علي</h2>
-        </div>
-
-        <div class="admin-grid">
-            <div class="stat-box">
-                <h4>إجمالي الحصص</h4>
-                <div class="num" id="stat-courses">0</div>
-            </div>
-            <div class="stat-box">
-                <h4>ألبومات السبورة</h4>
-                <div class="num" id="stat-boards">0</div>
-            </div>
-            <div class="stat-box">
-                <h4>الطلاب المشتركين</h4>
-                <div class="num" id="stat-students">0</div>
-            </div>
-            <div class="stat-box">
-                <h4>سعر الاشتراك الشهري</h4>
-                <div class="num">50 ج.م</div>
-            </div>
-        </div>
-
-        <div class="tabs">
-            <button class="tab-btn active" onclick="switchAdminTab('add-course', this)">+ إضافة حصة / كورس</button>
-            <button class="tab-btn" onclick="switchAdminTab('add-board', this)">+ رفع صور سبورة لحصة</button>
-            <button class="tab-btn" onclick="switchAdminTab('manage-students', this)">الطلاب والأكواد</button>
-            <button class="tab-btn" onclick="switchAdminTab('settings', this)">تغيير صورة المستر</button>
-        </div>
-
-        <!-- Admin Tab 1: Add Course -->
-        <div id="admin-tab-add-course" class="admin-panel">
-            <h3 style="margin-bottom: 1rem;">رفع حصة جديدة للطلاب</h3>
-            <form onsubmit="addNewCourse(event)">
-                <div class="form-group">
-                    <label>عنوان الحصة / المحاضرة</label>
-                    <input type="text" id="course-title" class="form-control" placeholder="مثال: المحاضرة الأولى - الدعامة في النبات" required>
-                </div>
-                <div class="form-group">
-                    <label>الباب / الفصل</label>
-                    <select id="course-chapter" class="form-control">
-                        <option value="الدعامة والحركة">الباب الأول: الدعامة والحركة</option>
-                        <option value="التنسيق الهرموني">الباب الثاني: التنسيق الهرموني</option>
-                        <option value="التكاثر">الباب الثالث: التكاثر في الكائنات الحية</option>
-                        <option value="المناعة">الباب الرابع: المناعة</option>
-                        <option value="DNA والبيولوجيا الجزيئية">البيولوجيا الجزيئية (DNA & RNA)</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>رابط فيديو الشرح (YouTube Embed أو رابط الفيديو)</label>
-                    <input type="url" id="course-video" class="form-control" placeholder="https://www.youtube.com/watch?v=..." required>
-                </div>
-                <div class="form-group">
-                    <label>وصف مختصر للحصة</label>
-                    <textarea id="course-desc" class="form-control" rows="2" placeholder="شرح تفصيلي للدعامة الفسيولوجية والتركيبية مع حل أسئلة..."></textarea>
-                </div>
-                <div class="form-group">
-                    <label>حالة الحصة</label>
-                    <select id="course-free" class="form-control">
-                        <option value="false">مدفوعة (تفتح بالاشتراك)</option>
-                        <option value="true">مجانية (متاحة لكل الطلاب للتجربة)</option>
-                    </select>
-                </div>
-                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-plus"></i> نشر الحصة الآن</button>
-            </form>
-
-            <h4 style="margin-top: 2rem;">الحصص المنشورة حالياً:</h4>
-            <table>
-                <thead>
-                    <tr>
-                        <th>العنوان</th>
-                        <th>الباب</th>
-                        <th>النوع</th>
-                        <th>حذف</th>
-                    </tr>
-                </thead>
-                <tbody id="admin-courses-table"></tbody>
-            </table>
-        </div>
-
-        <!-- Admin Tab 2: Add Multiple Board Images for One Lesson -->
-        <div id="admin-tab-add-board" class="admin-panel hidden">
-            <h3 style="margin-bottom: 0.4rem;">إضافة صور السبورة لحصة واحدة</h3>
-            <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem;">تقدر تختار أكتر من صورة مع بعض في نفس الوقت من جهازك عشان يتجمعوا في ألبوم واحد للحصة.</p>
-            <form onsubmit="addNewBoard(event)">
-                <div class="form-group">
-                    <label>عنوان الحصة / السبورة</label>
-                    <input type="text" id="board-title" class="form-control" placeholder="مثال: سبورة الحصة الأولى - الدعامة في النبات">
-                </div>
-                <div class="form-group">
-                    <label>الباب التابع له</label>
-                    <select id="board-chapter" class="form-control">
-                        <option value="الدعامة والحركة">الدعامة والحركة</option>
-                        <option value="التنسيق الهرموني">التنسيق الهرموني</option>
-                        <option value="التكاثر">التكاثر</option>
-                        <option value="المناعة">المناعة</option>
-                        <option value="DNA والبيولوجيا الجزيئية">DNA والبيولوجيا الجزيئية</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>اختر صور السبورة من جهازك (يمكنك تحديد أكتر من صورة)</label>
-                    <input type="file" id="board-files" accept="image/*" multiple class="form-control">
-                </div>
-                <div class="form-group">
-                    <label>أو ضع روابط الصور مباشرة (كل رابط في سطر منفصل - اختياري)</label>
-                    <textarea id="board-urls" class="form-control" rows="2" placeholder="https://example.com/1.jpg&#10;https://example.com/2.jpg"></textarea>
-                </div>
-                <button type="submit" id="publish-board-btn" class="btn btn-primary"><i class="fa-solid fa-images"></i> نشر صور السبورة للحصة</button>
-            </form>
-
-            <h4 style="margin-top: 2rem;">ألبومات السبورة المرفوعة:</h4>
-            <table>
-                <thead>
-                    <tr>
-                        <th>غلاف</th>
-                        <th>عنوان الحصة</th>
-                        <th>عدد الصور</th>
-                        <th>الباب</th>
-                        <th>حذف</th>
-                    </tr>
-                </thead>
-                <tbody id="admin-boards-table"></tbody>
-            </table>
-        </div>
-
-        <!-- Admin Tab 3: Students & Codes -->
-        <div id="admin-tab-manage-students" class="admin-panel hidden">
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
-                <div>
-                    <h3>أكواد تفعيل اشتراك الشهر (50 ج.م)</h3>
-                    <p style="color: var(--muted); font-size: 0.9rem;">أنشئ كود للطالب بعد استلام الـ 50 جنيه ليفعل حسابه فوراً.</p>
-                </div>
-                <button class="btn btn-primary" onclick="generatePromoCode()"><i class="fa-solid fa-wand-magic-sparkles"></i> توليد كود جديد</button>
+                <h2 class="section-title"><i class="fa-solid fa-video" style="color: var(--primary);"></i> كورسات وحصص الصف الثالث الثانوي</h2>
+                <button class="btn btn-accent" onclick="openModal('subscribeModal')"><i class="fa-solid fa-key"></i> تفعيل الاشتراك</button>
             </div>
 
-            <div id="codes-list" style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 2rem;"></div>
-
-            <h3>إدارة حسابات الطلاب</h3>
-            <table>
-                <thead>
-                    <tr>
-                        <th>اسم الطالب</th>
-                        <th>اليوزر</th>
-                        <th>حالة الاشتراك</th>
-                        <th>إجراء</th>
-                    </tr>
-                </thead>
-                <tbody id="admin-students-table"></tbody>
-            </table>
-        </div>
-
-        <!-- Admin Tab 4: Settings -->
-        <div id="admin-tab-settings" class="admin-panel hidden">
-            <h3>تحديث صورة المستر في الصفحة الرئيسية</h3>
-            <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem;">ملاحظة: عند رفع ملف الصورة على GitHub باسم <b>maged.jpg</b> ستظهر تلقائياً لجميع الزوار.</p>
-            <div class="form-group">
-                <label>اختر صورة جديدة للمعاينة والحفظ</label>
-                <input type="file" accept="image/*" class="form-control" onchange="updateTeacherPhoto(event)">
-            </div>
-        </div>
-    </div>
-
-    <!-- FOOTER -->
-    <footer class="footer">
-        <div class="footer-grid">
-            <div class="footer-box">
-                <h4><i class="fa-solid fa-dna"></i> منصة مستر ماجد علي</h4>
-                <p>منصة متخصصة في تدريس مادة الأحياء للصف الثالث الثانوي بأحدث أساليب الشرح والتطبيق.</p>
-            </div>
-            <div class="footer-box">
-                <h4><i class="fa-solid fa-headset"></i> تواصل مع مستر ماجد علي</h4>
-                <p>للاستفسار عن الحصص أو تأكيد الاشتراك الشهري:</p>
-                <a href="https://wa.me/201127962652" target="_blank" class="btn btn-whatsapp" style="padding: 0.5rem 1.1rem;">
-                    <i class="fa-brands fa-whatsapp"></i> <span dir="ltr">+20 112 796 2652</span>
-                </a>
-            </div>
-        </div>
-
-        <div class="dev-credit">
-            <div class="dev-title">هذا الموقع من انشاء إياد كمال 🧑🏻‍💻</div>
-            <div class="dev-phone-row">
-                <span>01032859081</span>
-                <a href="https://wa.me/201032859081" target="_blank" class="wa-mini-btn">
-                    <i class="fa-brands fa-whatsapp"></i> واتساب
-                </a>
-            </div>
-        </div>
-    </footer>
-
-    <!-- LOGIN / REGISTER MODAL -->
-    <div id="loginModal" class="modal-backdrop">
-        <div class="modal">
-            <button class="close-modal" onclick="closeModal('loginModal')">&times;</button>
-            <div style="text-align: center; margin-bottom: 1.5rem;">
-                <div class="brand-icon" style="margin: 0 auto 10px;"><i class="fa-solid fa-dna"></i></div>
-                <h2 id="auth-modal-title">تسجيل الدخول للمنصة</h2>
-                <p style="color: var(--muted); font-size: 0.9rem;">منصة مستر ماجد علي للأحياء</p>
+            <div class="tabs" id="chapter-tabs">
+                <button class="tab-btn active" onclick="filterCourses('all', this)">الكل</button>
+                <button class="tab-btn" onclick="filterCourses('الدعامة والحركة', this)">الدعامة والحركة</button>
+                <button class="tab-btn" onclick="filterCourses('التنسيق الهرموني', this)">التنسيق الهرموني</button>
+                <button class="tab-btn" onclick="filterCourses('التكاثر', this)">التكاثر</button>
+                <button class="tab-btn" onclick="filterCourses('المناعة', this)">المناعة</button>
+                <button class="tab-btn" onclick="filterCourses('DNA والبيولوجيا الجزيئية', this)">DNA والبيولوجيا الجزيئية</button>
             </div>
 
-            <form id="login-form" onsubmit="handleLogin(event)">
-                <div class="form-group">
-                    <label>اسم المستخدم (Username)</label>
-                    <input type="text" id="login-user" class="form-control" placeholder="اكتب اليوزر الخاص بك" required>
-                </div>
-                <div class="form-group">
-                    <label>الرقم السري (Password)</label>
-                    <input type="password" id="login-pass" class="form-control" placeholder="••••••••" required>
-                </div>
-                <button type="submit" class="btn btn-primary" style="width: 100%;">دخول</button>
-                <p style="text-align: center; margin-top: 1rem; font-size: 0.9rem;">
-                    طالب جديد؟ <a href="#" onclick="toggleAuthMode()" style="color: var(--primary); font-weight: 700;">أنشئ حساب الآن</a>
-                </p>
-            </form>
-
-            <form id="register-form" class="hidden" onsubmit="handleRegister(event)">
-                <div class="form-group">
-                    <label>اسم الطالب ثلاثي</label>
-                    <input type="text" id="reg-name" class="form-control" placeholder="مثال: أحمد محمد علي" required>
-                </div>
-                <div class="form-group">
-                    <label>اسم المستخدم (للدخول به)</label>
-                    <input type="text" id="reg-user" class="form-control" placeholder="مثال: ahmed2026" required>
-                </div>
-                <div class="form-group">
-                    <label>الرقم السري</label>
-                    <input type="password" id="reg-pass" class="form-control" placeholder="اختر رقم سري" required>
-                </div>
-                <button type="submit" class="btn btn-primary" style="width: 100%;">إنشاء حساب جديد</button>
-                <p style="text-align: center; margin-top: 1rem; font-size: 0.9rem;">
-                    لديك حساب بالفعل؟ <a href="#" onclick="toggleAuthMode()" style="color: var(--primary); font-weight: 700;">تسجيل الدخول</a>
-                </p>
-            </form>
+            <div class="grid" id="all-courses-grid"></div>
         </div>
+
+        <!-- BOARDS (IMAGES) SECTION -->
+        <div id="section-boards" class="container hidden animate-fade">
+            <div class="section-header">
+                <h2 class="section-title"><i class="fa-solid fa-chalkboard-user" style="color: var(--primary);"></i> صور السبورة وشرح الحصص</h2>
+                <button class="btn btn-accent" onclick="openModal('subscribeModal')"><i class="fa-solid fa-key"></i> تفعيل الاشتراك</button>
+            </div>
+            <p style="color: var(--muted); margin-bottom: 1.5rem;">كل حصة مجمّع فيها جميع صور السبورة والرسومات التوضيحية الخاصة بيها بجودة عالية.</p>
+            <div class="grid" id="boards-grid"></div>
+        </div>
+
+        <!-- EXAMS SECTION -->
+        <div id="section-exams" class="container hidden animate-fade">
+            <div class="section-header">
+                <h2 class="section-title"><i class="fa-solid fa-file-pen" style="color: var(--primary);"></i> الامتحانات والتدريبات الأونلاين</h2>
+                <button class="btn btn-accent" onclick="openModal('subscribeModal')"><i class="fa-solid fa-key"></i> تفعيل الاشتراك</button>
+            </div>
+            <p style="color: var(--muted); margin-bottom: 1.5rem;">اختر الامتحان وابدأ الحل (أ - ب - ج - د)، وسيتم تصحيح إجاباتك تلقائياً وعرض درجتك فور التسليم.</p>
+            <div class="grid" id="exams-grid"></div>
+        </div>
+
+        <!-- ADMIN DASHBOARD SECTION -->
+        <div id="section-admin" class="container hidden animate-fade">
+            <div class="section-header">
+                <h2 class="section-title"><i class="fa-solid fa-screwdriver-wrench" style="color: var(--primary);"></i> لوحة تحكم منصة مستر ماجد</h2>
+            </div>
+
+            <div class="admin-grid">
+                <div class="stat-box">
+                    <h4>إجمالي الحصص</h4>
+                    <div class="num" id="stat-courses">0</div>
+                </div>
+                <div class="stat-box">
+                    <h4>ألبومات السبورة</h4>
+                    <div class="num" id="stat-boards">0</div>
+                </div>
+                <div class="stat-box">
+                    <h4>الامتحانات</h4>
+                    <div class="num" id="stat-exams">0</div>
+                </div>
+                <div class="stat-box">
+                    <h4>الطلاب المشتركين</h4>
+                    <div class="num" id="stat-students">0</div>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchAdminTab('add-course', this)">+ إضافة حصة</button>
+                <button class="tab-btn" onclick="switchAdminTab('add-board', this)">+ رفع صور سبورة</button>
+                <button class="tab-btn" onclick="switchAdminTab('add-exam', this)">+ إضافة امتحان</button>
+                <button class="tab-btn" onclick="switchAdminTab('manage-students', this)">الطلاب والأكواد</button>
+                <button class="tab-btn" onclick="switchAdminTab('settings', this)">الصور</button>
+            </div>
+
+            <!-- Admin Tab 1: Add Course -->
+            <div id="admin-tab-add-course" class="admin-panel">
+                <h3 style="margin-bottom: 1rem;">رفع حصة جديدة للطلاب</h3>
+                <form onsubmit="addNewCourse(event)">
+                    <div class="form-group">
+                        <label>عنوان الحصة / المحاضرة</label>
+                        <input type="text" id="course-title" class="form-control" placeholder="مثال: المحاضرة الأولى - الدعامة في النبات" required>
+                    </div>
+                    <div class="form-group">
+                        <label>الباب / الفصل</label>
+                        <select id="course-chapter" class="form-control">
+                            <option value="الدعامة والحركة">الباب الأول: الدعامة والحركة</option>
+                            <option value="التنسيق الهرموني">الباب الثاني: التنسيق الهرموني</option>
+                            <option value="التكاثر">الباب الثالث: التكاثر في الكائنات الحية</option>
+                            <option value="المناعة">الباب الرابع: المناعة</option>
+                            <option value="DNA والبيولوجيا الجزيئية">البيولوجيا الجزيئية (DNA & RNA)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>رابط فيديو الشرح (YouTube Embed أو رابط الفيديو)</label>
+                        <input type="url" id="course-video" class="form-control" placeholder="https://www.youtube.com/watch?v=..." required>
+                    </div>
+                    <div class="form-group">
+                        <label>وصف مختصر للحصة</label>
+                        <textarea id="course-desc" class="form-control" rows="2" placeholder="شرح تفصيلي للدعامة الفسيولوجية والتركيبية..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>حالة الحصة</label>
+                        <select id="course-free" class="form-control">
+                            <option value="false">مدفوعة (تفتح بالاشتراك)</option>
+                            <option value="true">مجانية (متاحة لكل الطلاب للتجربة)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-plus"></i> نشر الحصة الآن</button>
+                </form>
+
+                <h4 style="margin-top: 2rem;">الحصص المنشورة حالياً:</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>العنوان</th>
+                            <th>الباب</th>
+                            <th>النوع</th>
+                            <th>حذف</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-courses-table"></tbody>
+                </table>
+            </div>
+
+            <!-- Admin Tab 2: Add Multiple Board Images -->
+            <div id="admin-tab-add-board" class="admin-panel hidden">
+                <h3 style="margin-bottom: 0.4rem;">إضافة صور السبورة لحصة واحدة</h3>
+                <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem;">حدد أكتر من صورة مع بعض من جهازك عشان يتجمعوا في ألبوم واحد للحصة.</p>
+                <form onsubmit="addNewBoard(event)">
+                    <div class="form-group">
+                        <label>عنوان الحصة / السبورة</label>
+                        <input type="text" id="board-title" class="form-control" placeholder="مثال: سبورة الحصة الأولى - الدعامة في النبات">
+                    </div>
+                    <div class="form-group">
+                        <label>الباب التابع له</label>
+                        <select id="board-chapter" class="form-control">
+                            <option value="الدعامة والحركة">الدعامة والحركة</option>
+                            <option value="التنسيق الهرموني">التنسيق الهرموني</option>
+                            <option value="التكاثر">التكاثر</option>
+                            <option value="المناعة">المناعة</option>
+                            <option value="DNA والبيولوجيا الجزيئية">DNA والبيولوجيا الجزيئية</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>اختر صور السبورة من جهازك (يمكنك تحديد أكتر من صورة)</label>
+                        <input type="file" id="board-files" accept="image/*" multiple class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>أو ضع روابط الصور مباشرة (كل رابط في سطر منفصل - اختياري)</label>
+                        <textarea id="board-urls" class="form-control" rows="2" placeholder="https://example.com/1.jpg"></textarea>
+                    </div>
+                    <button type="submit" id="publish-board-btn" class="btn btn-primary"><i class="fa-solid fa-images"></i> نشر صور السبورة للحصة</button>
+                </form>
+
+                <h4 style="margin-top: 2rem;">ألبومات السبورة المرفوعة:</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>غلاف</th>
+                            <th>عنوان الحصة</th>
+                            <th>عدد الصور</th>
+                            <th>الباب</th>
+                            <th>حذف</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-boards-table"></tbody>
+                </table>
+            </div>
+
+            <!-- Admin Tab 3: Add Auto-Graded Exam -->
+            <div id="admin-tab-add-exam" class="admin-panel hidden">
+                <h3 style="margin-bottom: 0.4rem;">إنشاء امتحان جديد (تصحيح تلقائي)</h3>
+                <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1.2rem;">ارفع صورة كل سؤال وحدد الإجابة الصحيحة (أ أو ب أو ج أو د)، والموقع هيصحح للطلاب تلقائياً.</p>
+                
+                <form onsubmit="publishExam(event)">
+                    <div class="form-group">
+                        <label>اسم الامتحان</label>
+                        <input type="text" id="exam-title" class="form-control" placeholder="مثال: امتحان شامل على الباب الأول (الدعامة والحركة)" required>
+                    </div>
+                    <div class="form-group">
+                        <label>الباب / الفصل</label>
+                        <select id="exam-chapter" class="form-control">
+                            <option value="الدعامة والحركة">الدعامة والحركة</option>
+                            <option value="التنسيق الهرموني">التنسيق الهرموني</option>
+                            <option value="التكاثر">التكاثر</option>
+                            <option value="المناعة">المناعة</option>
+                            <option value="DNA والبيولوجيا الجزيئية">DNA والبيولوجيا الجزيئية</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>حالة الامتحان</label>
+                        <select id="exam-free" class="form-control">
+                            <option value="false">مدفوع (متاح للمشتركين)</option>
+                            <option value="true">مجاني (متاح لكل الطلاب)</option>
+                        </select>
+                    </div>
+
+                    <div id="exam-questions-container"></div>
+
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 1rem;">
+                        <button type="button" class="btn btn-outline" onclick="addQuestionField()">
+                            <i class="fa-solid fa-plus"></i> إضافة سؤال جديد
+                        </button>
+                        <button type="submit" id="publish-exam-btn" class="btn btn-primary">
+                            <i class="fa-solid fa-check-double"></i> نشر الامتحان الآن
+                        </button>
+                    </div>
+                </form>
+
+                <h4 style="margin-top: 2rem;">الامتحانات المنشورة حالياً:</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>اسم الامتحان</th>
+                            <th>الباب</th>
+                            <th>عدد الأسئلة</th>
+                            <th>حذف</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-exams-table"></tbody>
+                </table>
+            </div>
+
+            <!-- Admin Tab 4: Students & Codes -->
+            <div id="admin-tab-manage-students" class="admin-panel hidden">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+                    <div>
+                        <h3>أكواد تفعيل اشتراك الشهر (50 ج.م)</h3>
+                        <p style="color: var(--muted); font-size: 0.9rem;">أنشئ كود للطالب بعد استلام الـ 50 جنيه ليفعل حسابه فوراً.</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="generatePromoCode()"><i class="fa-solid fa-wand-magic-sparkles"></i> توليد كود جديد</button>
+                </div>
+
+                <div id="codes-list" style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 2rem;"></div>
+
+                <h3>إدارة حسابات الطلاب</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>اسم الطالب</th>
+                            <th>اليوزر</th>
+                            <th>حالة الاشتراك</th>
+                            <th>إجراء</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-students-table"></tbody>
+                </table>
+            </div>
+
+            <!-- Admin Tab 5: Settings -->
+            <div id="admin-tab-settings" class="admin-panel hidden">
+                <h3>تحديث الصور</h3>
+                <div class="form-group">
+                    <label>تغيير صورة واجهة منصة مستر ماجد</label>
+                    <input type="file" accept="image/*" class="form-control" onchange="updateTeacherPhoto(event)">
+                </div>
+                <div class="form-group">
+                    <label>تغيير بوستر شاشة تسجيل الدخول</label>
+                    <input type="file" accept="image/*" class="form-control" onchange="updateLoginBanner(event)">
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div class="footer-grid">
+                <div class="footer-box">
+                    <h4><i class="fa-solid fa-dna"></i> منصة مستر ماجد</h4>
+                    <p>منصة متخصصة في تدريس مادة الأحياء للصف الثالث الثانوي بأحدث أساليب الشرح والتطبيق.</p>
+                </div>
+                <div class="footer-box">
+                    <h4><i class="fa-solid fa-headset"></i> تواصل مع المستر</h4>
+                    <p>للاستفسار عن الحصص أو تأكيد الاشتراك الشهري:</p>
+                    <a href="https://wa.me/201127962652" target="_blank" class="btn btn-whatsapp" style="padding: 0.5rem 1.1rem;">
+                        <i class="fa-brands fa-whatsapp"></i> <span dir="ltr">+20 112 796 2652</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="dev-credit">
+                <div class="dev-title">هذا الموقع من انشاء إياد كمال 🧑🏻‍💻</div>
+                <div class="dev-phone-row">
+                    <span>01032859081</span>
+                    <a href="https://wa.me/201032859081" target="_blank" class="wa-mini-btn">
+                        <i class="fa-brands fa-whatsapp"></i> واتساب
+                    </a>
+                </div>
+            </div>
+        </footer>
     </div>
 
     <!-- SUBSCRIBE (50 EGP) MODAL -->
@@ -1312,11 +1563,11 @@
         <div class="modal">
             <button class="close-modal" onclick="closeModal('subscribeModal')">&times;</button>
             <h2 style="color: var(--primary); margin-bottom: 0.5rem;"><i class="fa-solid fa-crown" style="color: var(--accent-dark);"></i> الاشتراك الشهري (50 ج.م)</h2>
-            <p style="color: var(--muted); font-size: 0.95rem; margin-bottom: 1.2rem;">اشترك الآن لفتح جميع حصص الأحياء وصور السبورة طوال الشهر.</p>
+            <p style="color: var(--muted); font-size: 0.95rem; margin-bottom: 1.2rem;">اشترك الآن لفتح جميع حصص الأحياء وصور السبورة والامتحانات طوال الشهر.</p>
 
-            <div style="background: #fefce8; border: 1px solid var(--accent-dark); padding: 1rem; border-radius: 12px; margin-bottom: 1.2rem;">
-                <div style="font-weight: 800; color: var(--secondary); margin-bottom: 5px;">خطوات الاشتراك:</div>
-                <ol style="padding-right: 1.2rem; font-size: 0.9rem; color: var(--secondary); margin-bottom: 10px;">
+            <div style="background: var(--accent-soft); border: 1px solid var(--accent-dark); padding: 1rem; border-radius: 12px; margin-bottom: 1.2rem;">
+                <div style="font-weight: 800; color: var(--text); margin-bottom: 5px;">خطوات الاشتراك:</div>
+                <ol style="padding-right: 1.2rem; font-size: 0.9rem; color: var(--text); margin-bottom: 10px;">
                     <li>حول مبلغ <b>50 جنيه</b> فودافون كاش أو إنستا باي على رقم المستر: <b dir="ltr">+20 112 796 2652</b></li>
                     <li>ابعت صورة التحويل للمستر على واتساب واستلم <b>كود التفعيل</b> فوراً.</li>
                 </ol>
@@ -1338,7 +1589,7 @@
         </div>
     </div>
 
-    <!-- VIEW LESSON / BOARD MODAL -->
+    <!-- VIEW LESSON / BOARD / EXAM MODAL -->
     <div id="viewerModal" class="modal-backdrop">
         <div class="modal modal-lg">
             <button class="close-modal" onclick="closeModal('viewerModal')">&times;</button>
@@ -1350,27 +1601,51 @@
     <script>
         const defaultData = {
             users: [
-                { username: 'admin', password: '1234', name: 'مستر ماجد علي', role: 'admin', subscribed: true },
+                { username: 'admin', password: '1234', name: 'مستر ماجد', role: 'admin', subscribed: true },
                 { username: 'student', password: '1234', name: 'طالب تجريبي', role: 'student', subscribed: true }
             ],
             codes: ['MAGED50', 'BIO2026', 'MAJED2027'],
             courses: [],
-            boards: []
+            boards: [],
+            exams: []
         };
 
-        let db = JSON.parse(localStorage.getItem('maged_bio_db_v3')) || defaultData;
+        let db = JSON.parse(localStorage.getItem('maged_bio_db_v4')) || defaultData;
+        if (!db.exams) db.exams = [];
         let currentUser = JSON.parse(localStorage.getItem('maged_bio_user')) || null;
 
         function saveDB() {
             try {
-                localStorage.setItem('maged_bio_db_v3', JSON.stringify(db));
+                localStorage.setItem('maged_bio_db_v4', JSON.stringify(db));
             } catch (err) {
-                alert('مساحة التخزين في المتصفح ممتلئة! جرب تقليل عدد الصور أو استخدام روابط صور.');
+                alert('مساحة التخزين في المتصفح ممتلئة! جرب تقليل حجم الصور.');
             }
             renderAll();
         }
 
-        function compressImageFile(file, maxWidth = 1000, quality = 0.72) {
+        // Night Mode (Black & Red)
+        function toggleNightMode() {
+            document.body.classList.toggle('night-mode');
+            const isNight = document.body.classList.contains('night-mode');
+            localStorage.setItem('maged_night_mode', isNight ? '1' : '0');
+            updateThemeIcons(isNight);
+        }
+
+        function updateThemeIcons(isNight) {
+            const iconClass = isNight ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+            const gIcon = document.getElementById('gate-theme-icon');
+            const nIcon = document.getElementById('nav-theme-icon');
+            if (gIcon) gIcon.className = iconClass;
+            if (nIcon) nIcon.className = iconClass;
+        }
+
+        if (localStorage.getItem('maged_night_mode') === '1') {
+            document.body.classList.add('night-mode');
+            updateThemeIcons(true);
+        }
+
+        // Image Compression Helper
+        function compressImageFile(file, maxWidth = 950, quality = 0.72) {
             return new Promise((resolve) => {
                 const reader = new FileReader();
                 reader.onload = (ev) => {
@@ -1412,7 +1687,7 @@
         }
 
         function showSection(sec) {
-            ['home', 'courses', 'boards', 'admin'].forEach(s => {
+            ['home', 'courses', 'boards', 'exams', 'admin'].forEach(s => {
                 document.getElementById('section-' + s).classList.add('hidden');
                 const nav = document.getElementById('nav-' + s);
                 if (nav) nav.classList.remove('active');
@@ -1428,6 +1703,7 @@
             document.getElementById('nav-menu').classList.remove('open');
             document.getElementById(id).classList.add('show');
         }
+
         function closeModal(id) {
             document.getElementById(id).classList.remove('show');
             if (id === 'viewerModal') {
@@ -1435,26 +1711,38 @@
             }
         }
 
-        function toggleAuthMode() {
+        // Auth Gate & Login Logic
+        function toggleAuthMode(e) {
+            if (e) e.preventDefault();
+            document.getElementById('login-error-msg').classList.remove('show');
             document.getElementById('login-form').classList.toggle('hidden');
             document.getElementById('register-form').classList.toggle('hidden');
             const isLogin = !document.getElementById('login-form').classList.contains('hidden');
-            document.getElementById('auth-modal-title').innerText = isLogin ? 'تسجيل الدخول للمنصة' : 'إنشاء حساب طالب جديد';
+            document.getElementById('auth-gate-sub').innerText = isLogin 
+                ? 'سجل دخولك لفتح المنصة' 
+                : 'أنشئ حساب طالب جديد للدخول إلى المنصة';
         }
 
         function handleLogin(e) {
             e.preventDefault();
+            const errBox = document.getElementById('login-error-msg');
+            errBox.classList.remove('show');
+
             const u = document.getElementById('login-user').value.trim();
             const p = document.getElementById('login-pass').value.trim();
             const found = db.users.find(x => x.username === u && x.password === p);
+
             if (!found) {
-                alert('اسم المستخدم أو الرقم السري غير صحيح!');
+                errBox.style.display = 'none';
+                void errBox.offsetWidth; // trigger reflow for shake animation
+                errBox.style.display = 'block';
+                errBox.classList.add('show');
                 return;
             }
+
             currentUser = found;
             localStorage.setItem('maged_bio_user', JSON.stringify(currentUser));
-            closeModal('loginModal');
-            updateAuthUI();
+            checkGateState();
             renderAll();
         }
 
@@ -1474,32 +1762,35 @@
             currentUser = newUser;
             localStorage.setItem('maged_bio_user', JSON.stringify(currentUser));
             saveDB();
-            closeModal('loginModal');
-            updateAuthUI();
-            alert('تم إنشاء حسابك بنجاح! يمكنك الآن تفعيل اشتراك الشهر.');
+            checkGateState();
+            alert('تم إنشاء حسابك وفتح المنصة بنجاح!');
         }
 
         function logout() {
             currentUser = null;
             localStorage.removeItem('maged_bio_user');
-            updateAuthUI();
-            showSection('home');
-            renderAll();
+            checkGateState();
         }
 
-        function updateAuthUI() {
+        function checkGateState() {
+            const gate = document.getElementById('auth-gate');
+            const app = document.getElementById('platform-app');
             const area = document.getElementById('auth-area');
             const adminNav = document.getElementById('nav-admin');
 
             if (!currentUser) {
-                adminNav.classList.add('hidden');
-                area.innerHTML = `<button class="btn btn-primary" style="padding: 0.5rem 0.9rem; font-size: 0.85rem;" onclick="openModal('loginModal')"><i class="fa-solid fa-right-to-bracket"></i> دخول</button>`;
+                gate.classList.remove('hidden');
+                app.classList.add('hidden');
             } else {
+                gate.classList.add('hidden');
+                app.classList.remove('hidden');
+
                 if (currentUser.role === 'admin') {
                     adminNav.classList.remove('hidden');
                 } else {
                     adminNav.classList.add('hidden');
                 }
+
                 const subBadge = currentUser.subscribed 
                     ? `<span class="status-pill status-active">مشترك</span>` 
                     : `<span class="status-pill status-pending" style="cursor:pointer" onclick="openModal('subscribeModal')">غير مشترك</span>`;
@@ -1518,13 +1809,8 @@
             }
         }
 
+        // Subscription Logic
         function redeemCode() {
-            if (!currentUser) {
-                closeModal('subscribeModal');
-                openModal('loginModal');
-                alert('سجل دخولك أو أنشئ حساب طالب أولاً لتفعيل الكود.');
-                return;
-            }
             const code = document.getElementById('promo-input').value.trim().toUpperCase();
             const idx = db.codes.indexOf(code);
             if (idx === -1) {
@@ -1538,23 +1824,17 @@
             currentUser = userObj;
             localStorage.setItem('maged_bio_user', JSON.stringify(currentUser));
             saveDB();
-            updateAuthUI();
+            checkGateState();
             closeModal('subscribeModal');
-            alert('مبروك! تم تفعيل اشتراكك بنجاح وفتح جميع الحصص وصور السبورة.');
+            alert('مبروك! تم تفعيل اشتراكك بنجاح وفتح جميع الحصص وصور السبورة والامتحانات.');
         }
 
         function requestActivation() {
-            if (!currentUser) {
-                closeModal('subscribeModal');
-                openModal('loginModal');
-                alert('سجل دخولك أولاً لإرسال طلب التفعيل.');
-                return;
-            }
             const userObj = db.users.find(u => u.username === currentUser.username);
             userObj.pending = true;
             saveDB();
             closeModal('subscribeModal');
-            alert('تم إرسال طلبك للوحة تحكم مستر ماجد علي، وسيتم تفعيل حسابك فور مراجعة التحويل.');
+            alert('تم إرسال طلبك للوحة تحكم منصة مستر ماجد، وسيتم تفعيل حسابك فور مراجعة التحويل.');
         }
 
         function canAccess(isFree) {
@@ -1563,6 +1843,7 @@
             return currentUser.role === 'admin' || currentUser.subscribed;
         }
 
+        // Render Courses
         function createCourseCard(c) {
             const unlocked = canAccess(c.free);
             return `
@@ -1602,9 +1883,10 @@
             const list = chapter === 'all' ? db.courses : db.courses.filter(c => c.chapter === chapter);
             document.getElementById('all-courses-grid').innerHTML = list.length 
                 ? list.map(createCourseCard).join('')
-                : `<div class="empty-state"><i class="fa-solid fa-video-slash"></i><h3>لا توجد حصص في هذا القسم حالياً</h3><p>سيتم رفع حصص مستر ماجد علي قريباً.</p></div>`;
+                : `<div class="empty-state"><i class="fa-solid fa-video-slash"></i><h3>لا توجد حصص في هذا القسم حالياً</h3><p>سيتم رفع الحصص قريباً.</p></div>`;
         }
 
+        // Render Multi-Image Boards
         function getBoardImages(b) {
             return Array.isArray(b.images) ? b.images : (b.image ? [b.image] : []);
         }
@@ -1655,7 +1937,7 @@
                         <div class="board-item-box">
                             <img src="${imgSrc}" onclick="window.open('${imgSrc}', '_blank')" alt="سبورة ${index + 1}">
                             <div style="display:flex; justify-content:space-between; align-items:center;">
-                                <span style="font-weight:800; font-size:0.9rem; color:var(--secondary);">سبورة رقم ${index + 1}</span>
+                                <span style="font-weight:800; font-size:0.9rem; color:var(--text);">سبورة رقم ${index + 1}</span>
                                 <a href="${imgSrc}" download="${b.title}_${index + 1}.jpg" class="btn btn-primary" style="padding:0.4rem 0.9rem; font-size:0.85rem;">
                                     <i class="fa-solid fa-download"></i> تحميل
                                 </a>
@@ -1667,8 +1949,236 @@
             openModal('viewerModal');
         }
 
+        // ================= EXAMS SYSTEM (Auto-Graded أ / ب / ج / د) =================
+        let activeExamId = null;
+        let studentAnswers = {};
+
+        function renderExams() {
+            if (db.exams.length === 0) {
+                document.getElementById('exams-grid').innerHTML = `
+                    <div class="empty-state">
+                        <i class="fa-solid fa-file-circle-question"></i>
+                        <h3>لا توجد امتحانات مرفوعة حالياً</h3>
+                        <p>سيتم إضافة امتحانات مستر ماجد هنا قريباً.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const html = db.exams.map(ex => {
+                const unlocked = canAccess(ex.free);
+                return `
+                    <div class="card">
+                        <div class="card-thumb">
+                            <span class="chapter-badge">${ex.chapter}</span>
+                            <span class="count-badge"><i class="fa-solid fa-list-check"></i> ${ex.questions.length} أسئلة</span>
+                            <i class="fa-solid fa-file-pen" style="color: var(--accent);"></i>
+                            ${!unlocked ? `<div class="lock-overlay"><i class="fa-solid fa-lock" style="font-size:1.8rem;"></i><span>مغلق - متاح للمشتركين</span></div>` : ''}
+                        </div>
+                        <div class="card-body">
+                            <div class="card-title">${ex.title}</div>
+                            <div class="card-desc">تصحيح تلقائي فوري فور انتهاء الحل.</div>
+                            ${unlocked 
+                                ? `<button class="btn btn-primary" style="width:100%;" onclick="startExam(${ex.id})"><i class="fa-solid fa-pen-to-square"></i> ابدأ الامتحان الآن</button>`
+                                : `<button class="btn btn-accent" style="width:100%;" onclick="openModal('subscribeModal')"><i class="fa-solid fa-unlock"></i> اشترك لدخول الامتحان</button>`
+                            }
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('exams-grid').innerHTML = html;
+        }
+
+        function startExam(id) {
+            const ex = db.exams.find(x => x.id === id);
+            if (!ex) return;
+            activeExamId = id;
+            studentAnswers = {};
+
+            document.getElementById('viewer-title').innerText = ex.title;
+            const choices = ['أ', 'ب', 'ج', 'د'];
+
+            let html = `<div id="exam-result-area"></div>`;
+            html += ex.questions.map((q, idx) => `
+                <div class="exam-q-box" id="exam-q-box-${idx}">
+                    <div style="font-weight: 900; font-size: 1.05rem; margin-bottom: 0.7rem; color: var(--primary);">
+                        السؤال رقم ${idx + 1} ${q.text ? `: ${q.text}` : ''}
+                    </div>
+                    ${q.image ? `<img src="${q.image}" class="exam-q-img" onclick="window.open('${q.image}', '_blank')" alt="صورة السؤال ${idx + 1}">` : ''}
+                    <div class="choice-grid">
+                        ${choices.map(ch => `
+                            <button type="button" class="choice-btn" id="q-${idx}-ch-${ch}" onclick="selectExamChoice(${idx}, '${ch}')">
+                                <span class="choice-letter">${ch}</span>
+                                <span>الإجابة (${ch})</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            html += `
+                <button type="button" id="submit-exam-btn" class="btn btn-primary" style="width: 100%; padding: 0.9rem; font-size: 1.05rem;" onclick="submitExam()">
+                    <i class="fa-solid fa-check-double"></i> تسليم الامتحان وعرض النتيجة
+                </button>
+            `;
+
+            document.getElementById('viewer-content').innerHTML = html;
+            openModal('viewerModal');
+        }
+
+        function selectExamChoice(qIdx, choice) {
+            const submitBtn = document.getElementById('submit-exam-btn');
+            if (submitBtn && submitBtn.disabled) return; // prevent change after grading
+
+            studentAnswers[qIdx] = choice;
+            ['أ', 'ب', 'ج', 'د'].forEach(ch => {
+                const btn = document.getElementById(`q-${qIdx}-ch-${ch}`);
+                if (btn) btn.classList.remove('selected');
+            });
+            const activeBtn = document.getElementById(`q-${qIdx}-ch-${choice}`);
+            if (activeBtn) activeBtn.classList.add('selected');
+        }
+
+        function submitExam() {
+            const ex = db.exams.find(x => x.id === activeExamId);
+            if (!ex) return;
+
+            if (Object.keys(studentAnswers).length < ex.questions.length) {
+                if (!confirm('أنت لسه مجاوبتش على كل الأسئلة، متأكد إنك عايز تسلم الامتحان؟')) return;
+            }
+
+            let score = 0;
+            ex.questions.forEach((q, idx) => {
+                const chosen = studentAnswers[idx];
+                const correct = q.correct;
+
+                if (chosen === correct) {
+                    score++;
+                }
+
+                // Highlight correct & wrong answers
+                const correctBtn = document.getElementById(`q-${idx}-ch-${correct}`);
+                if (correctBtn) correctBtn.classList.add('correct-ans');
+
+                if (chosen && chosen !== correct) {
+                    const wrongBtn = document.getElementById(`q-${idx}-ch-${chosen}`);
+                    if (wrongBtn) wrongBtn.classList.add('wrong-ans');
+                }
+            });
+
+            const total = ex.questions.length;
+            const percent = Math.round((score / total) * 100);
+
+            document.getElementById('exam-result-area').innerHTML = `
+                <div class="score-banner">
+                    <div style="font-size: 1.1rem; font-weight: 700;">نتيجتك في الامتحان</div>
+                    <div style="font-size: 2.4rem; font-weight: 900; margin: 5px 0;">${score} من ${total} (${percent}%)</div>
+                    <div style="font-size: 0.95rem;">${percent >= 80 ? 'عاش يا بطل! مستوى ممتاز 🔥' : (percent >= 50 ? 'كويس، راجع أخطاءك تحت وركز أكتر 💪' : 'محتاج تراجع الدرس كويس وتحل تاني 📚')}</div>
+                </div>
+            `;
+
+            const submitBtn = document.getElementById('submit-exam-btn');
+            submitBtn.disabled = true;
+            submitBtn.innerText = 'تم التصحيح التلقائي بنجاح';
+            document.querySelector('#viewerModal .modal').scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Admin Exam Builder Helpers
+        let qCounter = 0;
+        function addQuestionField() {
+            qCounter++;
+            const container = document.getElementById('exam-questions-container');
+            const div = document.createElement('div');
+            div.className = 'question-builder-card';
+            div.innerHTML = `
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem;">
+                    <strong style="color:var(--primary);">سؤال جديد</strong>
+                    <button type="button" class="btn btn-danger" style="padding:3px 10px; font-size:0.8rem;" onclick="this.closest('.question-builder-card').remove()">حذف السؤال</button>
+                </div>
+                <div class="form-group">
+                    <label>صورة السؤال (ارفع صورة السؤال من جهازك)</label>
+                    <input type="file" accept="image/*" class="form-control q-img-input">
+                </div>
+                <div class="form-group">
+                    <label>نص السؤال (اختياري لو السؤال مكتوب جوه الصورة)</label>
+                    <input type="text" class="form-control q-text-input" placeholder="اكتب رأس السؤال هنا إن وجد...">
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                    <label>الإجابة الصحيحة (للتصحيح التلقائي)</label>
+                    <select class="form-control q-correct-input">
+                        <option value="أ">أ</option>
+                        <option value="ب">ب</option>
+                        <option value="ج">ج</option>
+                        <option value="د">د</option>
+                    </select>
+                </div>
+            `;
+            container.appendChild(div);
+        }
+
+        async function publishExam(e) {
+            e.preventDefault();
+            const title = document.getElementById('exam-title').value.trim();
+            const chapter = document.getElementById('exam-chapter').value;
+            const free = document.getElementById('exam-free').value === 'true';
+            const cards = document.querySelectorAll('#exam-questions-container .question-builder-card');
+
+            if (cards.length === 0) {
+                alert('أضف سؤال واحد على الأقل للامتحان!');
+                return;
+            }
+
+            const btn = document.getElementById('publish-exam-btn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري رفع الامتحان...';
+
+            const questions = [];
+            for (const card of cards) {
+                const fileInput = card.querySelector('.q-img-input');
+                const text = card.querySelector('.q-text-input').value.trim();
+                const correct = card.querySelector('.q-correct-input').value;
+
+                let imgData = '';
+                if (fileInput.files && fileInput.files[0]) {
+                    imgData = await compressImageFile(fileInput.files[0], 900, 0.72);
+                }
+
+                if (!imgData && !text) {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-solid fa-check-double"></i> نشر الامتحان الآن';
+                    alert('كل سؤال لازم يكون ليه صورة أو نص مكتوب!');
+                    return;
+                }
+
+                questions.push({ image: imgData, text, correct });
+            }
+
+            db.exams.unshift({
+                id: Date.now(),
+                title,
+                chapter,
+                free,
+                questions
+            });
+
+            saveDB();
+            e.target.reset();
+            document.getElementById('exam-questions-container').innerHTML = '';
+            addQuestionField();
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fa-solid fa-check-double"></i> نشر الامتحان الآن';
+            alert(`تم نشر الامتحان (${questions.length} أسئلة) بنجاح!`);
+        }
+
+        function deleteExam(id) {
+            if (!confirm('حذف هذا الامتحان؟')) return;
+            db.exams = db.exams.filter(ex => ex.id !== id);
+            saveDB();
+        }
+
+        // Admin General Functions
         function switchAdminTab(tabName, btn) {
-            ['add-course', 'add-board', 'manage-students', 'settings'].forEach(t => {
+            ['add-course', 'add-board', 'add-exam', 'manage-students', 'settings'].forEach(t => {
                 document.getElementById('admin-tab-' + t).classList.add('hidden');
             });
             document.getElementById('admin-tab-' + tabName).classList.remove('hidden');
@@ -1766,12 +2276,22 @@
             const compressed = await compressImageFile(file, 700, 0.8);
             localStorage.setItem('maged_photo', compressed);
             document.getElementById('teacher-photo').src = compressed;
-            alert('تم تحديث صورة المستر!');
+            alert('تم تحديث الصورة!');
+        }
+
+        async function updateLoginBanner(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const compressed = await compressImageFile(file, 800, 0.82);
+            localStorage.setItem('maged_login_banner', compressed);
+            document.getElementById('login-banner-img').src = compressed;
+            alert('تم تحديث بوستر شاشة تسجيل الدخول!');
         }
 
         function renderAdmin() {
             document.getElementById('stat-courses').innerText = db.courses.length;
             document.getElementById('stat-boards').innerText = db.boards.length;
+            document.getElementById('stat-exams').innerText = db.exams.length;
             const students = db.users.filter(u => u.role === 'student');
             document.getElementById('stat-students').innerText = students.filter(s => s.subscribed).length;
 
@@ -1801,8 +2321,19 @@
                 }).join('')
                 : `<tr><td colspan="5" style="text-align:center; color:var(--muted);">لم يتم رفع أي صور سبورة بعد</td></tr>`;
 
+            document.getElementById('admin-exams-table').innerHTML = db.exams.length
+                ? db.exams.map(ex => `
+                    <tr>
+                        <td>${ex.title}</td>
+                        <td>${ex.chapter}</td>
+                        <td><b>${ex.questions.length}</b> أسئلة</td>
+                        <td><button class="btn btn-danger" style="padding:4px 10px;" onclick="deleteExam(${ex.id})">حذف</button></td>
+                    </tr>
+                `).join('')
+                : `<tr><td colspan="4" style="text-align:center; color:var(--muted);">لم يتم إضافة أي امتحانات بعد</td></tr>`;
+
             document.getElementById('codes-list').innerHTML = db.codes.map(code => `
-                <span style="background:var(--accent-soft); border:1px solid var(--accent-dark); color:#854d0e; padding:6px 14px; border-radius:8px; font-weight:800;">${code}</span>
+                <span style="background:var(--accent-soft); border:1px solid var(--accent-dark); color:var(--text); padding:6px 14px; border-radius:8px; font-weight:800;">${code}</span>
             `).join('');
 
             document.getElementById('admin-students-table').innerHTML = students.map(s => `
@@ -1828,7 +2359,7 @@
                 <div class="empty-state">
                     <i class="fa-solid fa-clapperboard"></i>
                     <h3>لا توجد حصص مرفوعة حالياً</h3>
-                    <p>سيتم إضافة حصص مستر ماجد علي هنا قريباً.</p>
+                    <p>سيتم إضافة حصص منصة مستر ماجد هنا قريباً.</p>
                 </div>
             `;
             document.getElementById('home-courses-grid').innerHTML = db.courses.length 
@@ -1838,12 +2369,18 @@
                 ? db.courses.map(createCourseCard).join('') 
                 : emptyCoursesHtml;
             renderBoards();
+            renderExams();
             renderAdmin();
         }
 
+        // Init
         const savedPhoto = localStorage.getItem('maged_photo');
         if (savedPhoto) document.getElementById('teacher-photo').src = savedPhoto;
-        updateAuthUI();
+        const savedBanner = localStorage.getItem('maged_login_banner');
+        if (savedBanner) document.getElementById('login-banner-img').src = savedBanner;
+
+        addQuestionField();
+        checkGateState();
         renderAll();
     </script>
 </body>
